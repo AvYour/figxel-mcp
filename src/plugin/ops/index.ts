@@ -29,6 +29,7 @@ import { STYLE_OPS } from "./style.js";
 import { TOKEN_OPS } from "./tokens.js";
 import { TYPOGRAPHY_OPS } from "./typography.js";
 import { VARIABLE_OPS } from "./variable.js";
+import { FILL_OPS } from "../fill.js";
 import { STRESS_OPS } from "../stress.js";
 import { TRUST_OPS } from "../trust.js";
 
@@ -74,6 +75,7 @@ export const PLUGIN_OPS: Record<string, PluginOp> = {
   ...ASSET_OPS,
   ...SHAPE_OPS,
   ...TOKEN_OPS,
+  ...FILL_OPS,
   ...MOTION_OPS,
   ...MOTION_PLAN_OPS,
   ...MOTION_SNAPSHOT_OPS,

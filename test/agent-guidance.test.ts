@@ -225,6 +225,8 @@ const NEW_TOOLS = [
   "set_brief", "get_brief", "sign_off",
   // Trust (ADR #43).
   "get_changes", "savepoint", "rollback", "stress_test",
+  // Real rows into a design.
+  "fill_from_data",
 ];
 
 /** The FigJam and Slides tools; the tool chooser must route to each too. */

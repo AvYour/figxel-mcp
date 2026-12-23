@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **`figma_fill_from_data`: real rows into a design.** Design one card or table row, name its layers after your columns, and the rest comes from a CSV or JSON file: the item is repeated once per record and filled, component properties and true/false columns included. Running it again with new data updates the list instead of doubling it.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed

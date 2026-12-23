@@ -35,6 +35,7 @@
 | Show a mode (e.g. Dark) | figma_set_variable_mode |
 | Arrange | figma_move_nodes (x and y written together and read back), figma_resize_nodes (width, height, sizing), figma_rotate_nodes, figma_reorder_nodes, figma_reparent_nodes, figma_group_nodes, figma_set_constraints |
 | Duplicate | figma_clone_node (lands right after its source) |
+| Repeat a card or row with real data | figma_fill_from_data (rows from a CSV or JSON file, or `data`; name the layers after the columns); still unverified in Design, so its writes are refused there unless BRIDGE_ALLOW_UNVERIFIED is set; by hand: figma_clone_node per item, then figma_set_text |
 | **A polish pass** (many small edits, one undo) | figma_batch (`itemsFailed` lists nodes a step could not change) |
 | Check | figma_check_layout (audits tokens, names, fonts, craft, tells, handoff, a11y, states, copy, system; `briefId` for the brief's platform, viewport, screens and system; `safeArea`, `minTextSize`), figma_export_node (one view at a time: the default cap to read it, `maxSize` about its long side ÷ 8 to squint; `final: true` for a delivery, after a passing figma_sign_off) |
 | **Real content against a screen**: translation growth, long names, big numbers, many and no list items | figma_stress_test (`nodeId`; `cases` expand, long, numbers, many, empty, all by default; `audits` beside craft; reports what each case broke, then deletes its copies unless `keep: true`) |

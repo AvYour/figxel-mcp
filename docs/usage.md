@@ -113,6 +113,12 @@ This needs an AI app that can read your project's files. What to expect:
 
 The other direction works too: paste a Figma link and ask the agent to implement the design in your stack. It reads the design and its render, downloads the assets (`figma_download_assets`), and compares its result with the render.
 
+### A list with your own data
+
+> Fill the product grid from `data/products.csv`: one card per row.
+
+The agent designs or picks one card, names its layers after your columns and repeats it once per row (`figma_fill_from_data`). The file must sit in the exports folder or a folder listed in `BRIDGE_EXPORT_ROOTS` ([Configuration](configuration.md)). Change the file and ask again: the cards that are there are updated, and it tells you which ones the data no longer has.
+
 ### A design system and tokens
 
 > Set up tokens in this file for Slow Wheel: colours (clay, cream, charcoal and neutrals), spacing on a 4 px scale, radius, and text styles for display, heading, body and label. Light and dark modes. Then make a Button component with Size and State variants.

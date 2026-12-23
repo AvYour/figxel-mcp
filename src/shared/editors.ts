@@ -183,6 +183,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   reorder_nodes: designOnlySoFar(),
   reparent_nodes: designOnlySoFar(),
   clone_node: designOnlySoFar(),
+  // Clones and fills an item with the calls clone_node, set_text and set_instance_properties make; no live run yet.
+  fill_from_data: row(U, U, U),
   delete_nodes: designOnlySoFar(),
   group_nodes: designOnlySoFar(),
   ungroup_nodes: designOnlySoFar(),

@@ -2,14 +2,14 @@
 
 The complete reference for every tool the Figxel MCP server exposes. **This document is the source of truth for the tool list and its counts** — the spec and README point here, and `scripts/check-docs.mjs` verifies that heading counts match table rows.
 
-**Count: 144 tools in the catalog → 140 registered by default** (`figma_eval` is only registered when `BRIDGE_ALLOW_EVAL=1`, and the three tools of the held-back `audio` group only when `BRIDGE_ENABLE_AUDIO=1`).
+**Count: 145 tools in the catalog → 141 registered by default** (`figma_eval` is only registered when `BRIDGE_ALLOW_EVAL=1`, and the three tools of the held-back `audio` group only when `BRIDGE_ENABLE_AUDIO=1`).
 
 | Group | Count | Nature |
 |---|---|---|
 | meta | 5 | Status, skills & viewport — does not modify the document |
 | read | 24 | Reads the document |
 | create | 34 | Writes the document |
-| modify | 47 | Writes the document |
+| modify | 48 | Writes the document |
 | style | 24 | Writes the document |
 | export | 6 | Reads the document or a rendered file, writes files to disk |
 | audio | 3 | Held back from the release, opt-in: sound files on disk |
@@ -242,7 +242,7 @@ Rules:
 
 ---
 
-## modify (47)
+## modify (48)
 
 Every tool in this group accepts `idempotencyKey?`. In FigJam and Slides a node member a type lacks is checked with a guard, never by touching it, so a missing member is a per-item error or `INVALID_PARAM`, not a crash half-way `[C-145]`.
 
@@ -260,6 +260,7 @@ Every tool in this group accepts `idempotencyKey?`. In FigJam and Slides a node 
 | `figma_reorder_nodes` | `nodeIds[]`, `position` (`front`/`back`/`forward`/`backward`, or an index as a string, `"3"`) | Change z-order. Slides keep their deck order and are refused per item (`figma_move_slides`). | JS |
 | `figma_reparent_nodes` | `nodeIds[]`, `parentId`, `index?`, `x?`, `y?` (in the new parent, after the move), `keepPosition?` (false; not with `x` / `y`) | Move to a new parent (frame/section/auto-layout, a slot inside an instance `[C-112]`, a slide, or a page — one that is not open is loaded first `[C-090]`). A node keeps its x/y numbers, now relative to the new parent; `keepPosition` keeps its place on the canvas instead (a sticky dropped into a section; refused into an auto-layout). The position is one placement write, read back: a miss is `ok: false`, "moved into <parent>, but Figma kept it at …" `[C-250]`. A moved connector's item carries a `warning`: its route may be stale `[C-149]`. A slide, row or grid is refused (`figma_move_slides`). Every create tool's `parentId` takes the same parents. | JS |
 | `figma_clone_node` | `nodeId`, `x?`, `y?`, `parentId?`, `name?` | Duplicate a node with its subtree. A slide is copied into a slide row — right after its source, or at the end of the row `parentId` names — because Figma parents a slide's copy under the page `[C-136]`; the result adds `rowId`, `row` and `col`, `x` / `y` are refused for a slide, and a copy Figma will not place in a row is removed again (`partial.created: []`). The grid and rows are refused. The copy's `x` / `y` are one placement write, read back; the copy exists either way, so a position Figma did not keep adds a `warning` `[C-250]`. While a brief waits at its checkpoint for the person's choice with its decision line recorded, a clone of one of its styleframes — the build's first step — answers `PROCESS_REQUIRED` under `BRIDGE_PROCESS=strict` and adds `processWarnings` under `guided` `[C-422]`. | JS |
+| `figma_fill_from_data` | `nodeId` (the card or row), `path` (.csv / .tsv / .json inside the export roots) \| `data` (a JSON array of objects), `mapping?` (a JSON object, layer or property name → column), `reuse?` (true), `gap?` (16) | **Repeat one item once per record and fill each copy.** The bridge reads the file; its path never reaches the plugin. A column goes to the component property or text layer of its name (case, spaces and punctuation aside; a property wins over the text layer that shows it), to where `mapping` sends it, or into `{{column}}` inside a text. A column of nothing but true and false shows or hides the layer it names. With `reuse`, the item's siblings of the same name and type are filled before copies are added, so a second call updates the list; siblings beyond the data are listed in `extra`, never deleted. Copies land after the item in layer order; without auto-layout they continue the step between the last two, or stack with `gap`. Refused before anything is copied: no column that matches a layer (the message lists both), more than 200 rows, a main component, a layer inside an instance. Returns `rows`, `added`, `filled` (column → layers), `unusedColumns?`, per-item results. Not a `figma_batch` step. | JS |
 | `figma_delete_nodes` | `nodeIds[]` | Delete nodes (pages too). **The correct way to undo agent work** (using the ids returned at create time). In a deck the slide grid is refused, and so is a slide row that still holds slides (delete its slides, or regroup with `figma_set_slide_grid`); rows a call empties come back in `emptiedRows`. | JS |
 | `figma_group_nodes` | `nodeIds[]`, `name?` | Wrap nodes that share one parent into a GROUP, placed where the lowest of them was (`figma.group` `[C-056]`). | JS |
 | `figma_ungroup_nodes` | `nodeIds[]` | Unwrap a group → children move up to the parent. GROUP nodes only; each item reports `childIds`. | JS |
@@ -459,6 +460,7 @@ A refusal is `UNSUPPORTED` naming the editor and the file, with `partial: { crea
 | `figma_reorder_nodes` | yes | unmeasured | unmeasured | |
 | `figma_reparent_nodes` | yes | unmeasured | unmeasured | |
 | `figma_clone_node` | yes | unmeasured | unmeasured | |
+| `figma_fill_from_data` | unmeasured | unmeasured | unmeasured | New: made of the calls `figma_clone_node`, `figma_set_text` and `figma_set_instance_properties` make, but not run live yet |
 | `figma_delete_nodes` | yes | unmeasured | unmeasured | |
 | `figma_group_nodes` | yes | unmeasured | unmeasured | |
 | `figma_ungroup_nodes` | yes | unmeasured | unmeasured | |

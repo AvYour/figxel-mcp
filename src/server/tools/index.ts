@@ -22,6 +22,7 @@ import { registerTypography } from "./typography.js";
 import { registerEval } from "./eval.js";
 import { registerExport } from "./export.js";
 import { registerFigjam } from "./figjam.js";
+import { registerFill } from "./fill.js";
 import { registerModify } from "./modify.js";
 import type { VideoJobs } from "../video-jobs.js";
 import { registerMotion } from "./motion.js";
@@ -82,7 +83,7 @@ const IMPLEMENTED_META = ["select", "navigate_page", "zoom_to"] as const;
 /** Modify ops implemented so far (spec §12 phase 2). */
 const IMPLEMENTED_MODIFY = [
   "set_text", "set_text_properties", "set_text_range", "find_replace_text", "rename_node", "batch_rename_nodes", "move_nodes",
-  "resize_nodes", "rotate_nodes", "reorder_nodes", "reparent_nodes", "clone_node",
+  "resize_nodes", "rotate_nodes", "reorder_nodes", "reparent_nodes", "clone_node", "fill_from_data",
   "delete_nodes", "group_nodes", "ungroup_nodes", "boolean_nodes", "flatten_nodes", "set_mask", "set_visible", "set_locked", "set_opacity", "set_auto_layout",
   "set_constraints", "swap_component", "detach_instance", "add_component_property", "set_instance_properties", "add_variable_mode", "set_variable_value",
   "delete_variable", "delete_variable_collection", "delete_style", "undo_step",
@@ -166,6 +167,7 @@ export function registerTools(
   registerRead(server, bridge, wanted, roles);
   registerCreate(server, bridge, wanted, roles);
   registerModify(server, bridge, wanted, logger, roles);
+  registerFill(server, bridge, roots, wanted);
   registerStyle(server, bridge, wanted);
   registerNavigate(server, bridge, wanted);
   registerTypography(server, bridge, roots, wanted);
