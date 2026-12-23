@@ -31,6 +31,7 @@ import { TYPOGRAPHY_OPS } from "./typography.js";
 import { VARIABLE_OPS } from "./variable.js";
 import { STRESS_OPS } from "../stress.js";
 import { TRUST_OPS } from "../trust.js";
+import { USAGE_OPS } from "../usages.js";
 
 // create_from_spec's board types (sticky, shape, table, code, connector) are
 // looked up by name at call time, so they must be registered before the first
@@ -74,6 +75,7 @@ export const PLUGIN_OPS: Record<string, PluginOp> = {
   ...ASSET_OPS,
   ...SHAPE_OPS,
   ...TOKEN_OPS,
+  ...USAGE_OPS,
   ...MOTION_OPS,
   ...MOTION_PLAN_OPS,
   ...MOTION_SNAPSHOT_OPS,

@@ -71,7 +71,7 @@ const IMPLEMENTED_AUDIO = ["analyze_audio", "add_audio", "generate_audio"] as co
 /** Style ops implemented so far (spec §12 phase 2: fills, strokes, corner radius). */
 const IMPLEMENTED_STYLE = [
   "set_fills", "set_strokes", "set_corner_radius", "set_effects", "set_blend_mode", "set_layout_grids", "apply_style_to_node",
-  "bind_variable_to_node", "set_reactions", "remove_reactions",
+  "bind_variable_to_node", "replace_usages", "set_reactions", "remove_reactions",
   "set_variable_mode", "update_style", "set_description", "set_keyframes", "remove_keyframes", "set_scroll_behavior", "set_prototype_flows",
   "set_slide_transition", "set_motion_plan", "set_brief", "sign_off", "savepoint", "rollback", "stress_test",
 ] as const;

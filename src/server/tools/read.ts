@@ -221,7 +221,8 @@ export function registerRead(server: McpServer, bridge: Bridge, wanted: (op: str
     "Search nodes by name or type",
     "Find nodes by name substring, by what their text says (`text`: a TEXT node's characters, a sticky's, shape's or " +
       "connector's label, a code block, a table cell — a cell hit names its `cell`), and/or Figma node type, or every instance " +
-      "of a component (`componentId`; for a variant set, every variant's instances, each hit naming the variant it shows). " +
+      "of a component (`componentId`; for a variant set, every variant's instances, each hit naming the variant it shows), or every " +
+      "layer that uses a variable or style (`uses`; each hit names the `fields`, plus the variables and styles built on it). " +
       "`scope` picks where to look: the current page (default), the current selection, or a specific subtree; the result's " +
       "`scope` says which root was searched. Paginated with `limit` + `cursor`. Every text in a subtree: figma_scan_text_nodes.",
     {
@@ -230,6 +231,7 @@ export function registerRead(server: McpServer, bridge: Bridge, wanted: (op: str
       exactName: z.boolean().optional().describe("Match the name exactly instead of as a substring. Default false."),
       type: z.string().optional().describe("Figma node type, e.g. FRAME, TEXT, COMPONENT, INSTANCE, RECTANGLE."),
       componentId: z.string().optional().describe("A COMPONENT or COMPONENT_SET id (or link): find its instances. query/type then optional."),
+      uses: z.string().optional().describe("A variable or style, by id or exact name: find the layers that use it. query/type then optional."),
       scope: z.enum(["page", "selection", "subtree"]).optional().describe("Where to search. Default \"page\"."),
       nodeId: z.string().optional().describe("Subtree root when scope is \"subtree\": node id or a Figma link."),
       limit: z.number().int().min(1).max(500).optional().describe("Max results. Default 50."),

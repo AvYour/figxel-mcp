@@ -24,6 +24,7 @@ import { hex, isMixed, overflowText } from "../dialect.js";
 import { fontIndex, type FontFamily, type FontIndex, type FontLister } from "../font-index.js";
 import { ensureLoaded } from "../pages.js";
 import { tryGet } from "../safe.js";
+import { describeToken, fieldsUsing, findToken, tokensUsing } from "../usages.js";
 import { listStyles, variableDefs } from "./tokens.js";
 import {
   LayerSet,
@@ -427,9 +428,11 @@ const searchNodes: PluginOp = {
     const type = str(ctx.params, "type");
     const componentId = str(ctx.params, "componentId");
     const text = str(ctx.params, "text");
-    if (!query && !type && !componentId && !text) {
-      throw new BridgeError(ErrorCode.INVALID_PARAM, "Provide `query` (name substring), `text` (content substring), `type` and/or `componentId`.");
+    const uses = str(ctx.params, "uses");
+    if (!query && !type && !componentId && !text && !uses) {
+      throw new BridgeError(ErrorCode.INVALID_PARAM, "Provide `query` (name substring), `text` (content substring), `type`, `componentId` and/or `uses` (a variable or style).");
     }
+    const token = uses ? await findToken(uses, "uses") : undefined;
     const exactName = bool(ctx.params, "exactName", false);
     const limit = bounded(ctx.params, "limit", DEFAULTS.searchLimit, 500);
     const scope = str(ctx.params, "scope") ?? "page";
@@ -452,6 +455,7 @@ const searchNodes: PluginOp = {
     // Content, not names: a sticky's layer name need not be its text, and a
     // connector's never is (create-connector.md:107). A table hit names its cell.
     const cells = new Map<NodeLike, { row: number; column: number }>();
+    const using = new Map<NodeLike, string[]>();
     // Each layer once. During a second-id stretch the page may list an
     // animated frame twice, once under its second id, and the layers inside
     // come back under the same second ids through both [C-199].
@@ -468,13 +472,18 @@ const searchNodes: PluginOp = {
         if (!hit) return false;
         if (hit.cell) cells.set(node, hit.cell);
       }
+      if (token) {
+        const fields = fieldsUsing(node, token);
+        if (!fields.length) return false;
+        using.set(node, fields);
+      }
       if (seen.has(node.id)) return false;
       const top = node.parent?.type === "PAGE" || node.parent?.type === "SECTION";
       if (top && !tops.add(node)) return false;
       seen.add(node.id);
       return true;
     };
-    const scopeKey = `search:${scope}:${root.id}:${query ?? ""}:${type ?? ""}${componentId ? `:${componentId}` : ""}${text ? `:text=${text}` : ""}`;
+    const scopeKey = `search:${scope}:${root.id}:${query ?? ""}:${type ?? ""}${componentId ? `:${componentId}` : ""}${text ? `:text=${text}` : ""}${token ? `:uses=${token.id}` : ""}`;
     const offset = decodeCursor(str(ctx.params, "cursor"), scopeKey);
 
     let items: NodeLike[];
@@ -490,16 +499,21 @@ const searchNodes: PluginOp = {
       ({ items, more } = await collect(root, matches, limit, offset, ctx));
     }
 
+    // Deleting a token breaks what is built on it too, and that is on no page.
+    const built = token && offset === 0 ? await tokensUsing(token) : undefined;
     return {
       query: query ?? null,
       type: type ?? null,
       ...(componentId ? { componentId } : {}),
       ...(text ? { text } : {}),
+      ...(token ? { uses: describeToken(token) } : {}),
+      ...(built?.variables.length ? { aliasedBy: built.variables.map((v) => v.name) } : {}),
+      ...(built?.styles.length ? { usedByStyles: built.styles.map((s) => s.name) } : {}),
       scope: scopeOf(where),
       ...(where.note ? { note: where.note } : {}),
       count: items.length,
       nodes: items.map((n) => {
-        const dto = shows ? { ...toDto(n, 0), componentId: shows.get(n) } : toDto(n, 0);
+        const dto = { ...toDto(n, 0), ...(shows ? { componentId: shows.get(n) } : {}), ...(token ? { fields: using.get(n) } : {}) };
         const cell = cells.get(n);
         return cell ? { ...dto, cell } : dto;
       }),

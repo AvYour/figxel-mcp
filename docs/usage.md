@@ -123,6 +123,7 @@ What to expect:
 - Then, in order: a variable collection with a whole token family per call, with scopes and code names; colour, text and effect styles; components with properties and variants; the Dark values of each variable.
 - Variable modes are a paid-plan feature: in a Starter file Figma refuses the second mode, and the agent reports it `[C-047]`. The Plugin API keeps every plan limit `[C-045]`.
 - Library components, styles and variables are imported by key (`figma_import_library_assets`), read from a screen that uses them or from the library file open in Figma too.
+- Two tokens that say the same thing can become one: *"Replace `brand-old` with `color/brand` everywhere, then delete it."* The agent shows what would change first (`figma_replace_usages` with `dryRun`), and what still needs the old one.
 
 ### Editing an existing design
 

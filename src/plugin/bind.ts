@@ -248,32 +248,35 @@ export function fontsOf(node: Record<string, unknown>): FontName[] {
  */
 export async function bindNodeField(node: Bindable, field: string, variable: VariableLike, index = 0): Promise<void> {
   if (node.type === "TEXT") {
-    const figma = api();
-    const current = fontsOf(node);
-    for (const f of current) await figma.loadFontAsync?.(f).catch(() => undefined);
     const target = bindTarget(field);
-    const switches = target.kind === "node" ? target.fields.filter((f) => f === "fontFamily" || f === "fontStyle") : [];
-    const resolve = (variable as { resolveForConsumer?: (c: unknown) => { value: unknown } }).resolveForConsumer;
-    if (switches.length && variable.resolvedType === "STRING" && typeof resolve === "function") {
-      let value: unknown;
-      try {
-        value = resolve.call(variable, node).value;
-      } catch {
-        value = undefined;
-      }
-      if (typeof value === "string" && value) {
-        for (const f of current) {
-          const next = switches.includes("fontFamily") ? { family: value, style: f.style } : { family: f.family, style: value };
-          try {
-            await figma.loadFontAsync?.(next);
-          } catch {
-            throw new Error(`"${variable.name}" names the font "${next.family} ${next.style}", which this Figma cannot load`);
-          }
-        }
-      }
-    }
+    await loadFontsToBind(node, target.kind === "node" ? target.fields : [], variable);
   }
   bindField(node, field, variable, index);
+}
+
+/** Load a TEXT's fonts, and the ones binding `variable` to `fields` switches it to; throws when Figma has not got one. */
+export async function loadFontsToBind(node: Bindable, fields: readonly string[], variable: VariableLike): Promise<void> {
+  const figma = api();
+  const current = fontsOf(node);
+  for (const f of current) await figma.loadFontAsync?.(f).catch(() => undefined);
+  const switches = fields.filter((f) => f === "fontFamily" || f === "fontStyle");
+  const resolve = (variable as { resolveForConsumer?: (c: unknown) => { value: unknown } }).resolveForConsumer;
+  if (!switches.length || variable.resolvedType !== "STRING" || typeof resolve !== "function") return;
+  let value: unknown;
+  try {
+    value = resolve.call(variable, node).value;
+  } catch {
+    value = undefined;
+  }
+  if (typeof value !== "string" || !value) return;
+  for (const f of current) {
+    const next = switches.includes("fontFamily") ? { family: value, style: f.style } : { family: f.family, style: value };
+    try {
+      await figma.loadFontAsync?.(next);
+    } catch {
+      throw new Error(`"${variable.name}" names the font "${next.family} ${next.style}", which this Figma cannot load`);
+    }
+  }
 }
 
 /**

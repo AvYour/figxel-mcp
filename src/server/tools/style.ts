@@ -196,6 +196,25 @@ export function registerStyle(server: McpServer, bridge: Bridge, wanted: (op: st
   );
 
   tool(
+    "replace_usages",
+    "Replace a token's usages",
+    "Swap one variable or style for another wherever it is used: every bound field, text runs and gradient stops included. For " +
+      "merging duplicates or retiring a token before figma_delete_variable / figma_delete_style. `from` and `to` are the same kind and " +
+      "type, by id or exact name. A layer inside an instance is left to follow its main component, and written only where it already " +
+      "overrides it. With `tokens`, the variables and styles built on `from` move too. `dryRun` returns the plan and changes nothing. " +
+      "`stillUsing` in the result names what still needs `from` in the scope: absent means it is free there. Raw values: figma_bind_variable_to_node. " +
+      PER_ITEM,
+    {
+      from: z.string().describe('The variable or style to replace: id, or exact name, e.g. "color/brand-old".'),
+      to: z.string().describe("The one to use instead."),
+      scope: z.enum(["page", "selection", "subtree", "document"]).optional().describe('Default "page"; "subtree" when nodeId is given; "document" reads every page.'),
+      nodeId: z.string().optional().describe('Subtree root when scope is "subtree".'),
+      tokens: z.boolean().optional().describe('Also repoint local variables and styles that take their value from `from`. Default true for "document", else false.'),
+      dryRun: z.boolean().optional().describe("Return what would change without changing it. Default false."),
+    },
+  );
+
+  tool(
     "set_reactions",
     "Set prototype reactions",
     "Replace a node's prototype interactions. `reactions` is a JSON array. Shorthand per entry: " +

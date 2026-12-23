@@ -14,7 +14,7 @@
 | Pages | figma_get_pages, figma_navigate_page, figma_create_page |
 | Understand a design | figma_get_design_context (follow nextCursor) |
 | One node / several nodes | figma_get_node, figma_get_nodes_info |
-| Find things | figma_search_nodes, figma_scan_nodes_by_types, figma_scan_text_nodes |
+| Find things | figma_search_nodes (`uses`: every layer that uses a variable or style), figma_scan_nodes_by_types, figma_scan_text_nodes |
 | The design system | figma_get_design_context (stylesUsed, incl. library), figma_get_styles (local, with values), figma_get_variable_defs (values per mode; { nodeId } for one screen's tokens), figma_get_local_components, figma_get_component, figma_get_fonts |
 | Team libraries | figma_get_library_variables, figma_import_library_assets (components, sets, styles, variables by key) |
 | **A whole section or screen** | **figma_create_from_spec** (frames, text, shapes, svg icons, images, instances in one call) |
@@ -32,6 +32,7 @@
 | Clip content | figma_set_clips_content |
 | Layout grids | figma_set_layout_grids, figma_create_grid_style |
 | Tokens | figma_create_variables (a family per call), figma_set_variable_properties (scopes, codeSyntax), figma_update_variable_collection, figma_apply_style_to_node, figma_bind_variable_to_node, figma_create_variable…, figma_create_…_style, figma_update_style |
+| Merge or retire a token | figma_search_nodes { uses }, figma_replace_usages (`dryRun` first; delete the old one when `stillUsing` is absent); still unverified in Design, so its writes are refused there unless BRIDGE_ALLOW_UNVERIFIED is set; by hand: figma_bind_variable_to_node and figma_apply_style_to_node on the layers the search lists |
 | Show a mode (e.g. Dark) | figma_set_variable_mode |
 | Arrange | figma_move_nodes (x and y written together and read back), figma_resize_nodes (width, height, sizing), figma_rotate_nodes, figma_reorder_nodes, figma_reparent_nodes, figma_group_nodes, figma_set_constraints |
 | Duplicate | figma_clone_node (lands right after its source) |

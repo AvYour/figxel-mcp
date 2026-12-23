@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **Find and replace a token.** `figma_search_nodes` takes `uses`, a variable or a style, and lists every layer that uses it, with the fields that hold it and the variables and styles built on it. `figma_replace_usages` swaps one token for another across a subtree, a page or the whole file: text runs, gradient stops and instance overrides included, and layers that inherit from their component are left to follow it. `dryRun` shows the plan first, and the result says what still needs the old token before you delete it.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed

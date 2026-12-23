@@ -234,6 +234,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   set_layout_grids: designOnlySoFar(),
   apply_style_to_node: designOnlySoFar(),
   bind_variable_to_node: designOnlySoFar(),
+  // Writes text ranges and component properties as no recorded spike has: unmeasured until one runs.
+  replace_usages: row(U, U, U),
   set_reactions: designOnlySoFar(),
   remove_reactions: designOnlySoFar(),
   set_variable_mode: designOnlySoFar(),
