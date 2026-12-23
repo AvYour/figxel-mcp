@@ -175,6 +175,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   set_text_properties: designOnlySoFar(),
   set_text_range: designOnlySoFar(),
   find_replace_text: designOnlySoFar(),
+  // Writes texts the way set_text does; no live run yet.
+  import_texts: row(U, U, U),
   rename_node: designOnlySoFar(),
   batch_rename_nodes: designOnlySoFar(),
   move_nodes: designOnlySoFar(),

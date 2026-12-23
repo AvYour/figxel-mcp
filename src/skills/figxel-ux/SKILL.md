@@ -64,7 +64,7 @@ figma_sign_off { nodeIds, lenses, rounds, answers, placeholders }: the screens a
 - `screens` (references/screens.md) — app screens and dashboards: the one question, numbers, colour, recipes.
 - `states` (references/states.md) — the state matrix, variants, screen states, the audit.
 - `accessibility` (references/accessibility.md) — numbers per platform, the a11y audit, the keyboard walk.
-- `content` (references/content.md) — labels, errors, empty states; the copy audit.
+- `content` (references/content.md) — labels, errors, empty states; the copy audit; another language.
 - `usability` (references/usability.md) — the ten heuristics, severity 0–4, the lenses.
 
 Evidence (claim ids, for maintainers): [C-383] [C-384] [C-386] [C-239] [C-344] [C-357] [C-362] [C-346] [C-349] [C-221] [C-390]

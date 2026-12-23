@@ -50,4 +50,14 @@ Stage 7's last pass, after the states exist:
 
 The copy lens of the critique judges the result; for a ux deliverable it reads errors, empty states and confirmations as well as headlines.
 
+## Another language
+
+When the brief asks for a second language, the words change and the layout has to hold:
+
+1. figma_scan_text_nodes { nodeId: <screen>, saveTo: "checkout.csv" } writes every string with its id. Add a column named after the language (`de`) and translate into it; keep `id` and `text` as they are.
+2. Translate meaning, not words: a button stays a verb, names and codes stay as they are, and one term is one word on every screen.
+3. Dates, numbers, currency and units follow the language and the country of the people in the brief: 1,234.50 in US English is 1.234,50 in German, and 12/03 is two different days in the US and the UK, so write the month as a word where it matters.
+4. figma_clone_node the screen, then figma_import_texts { path, column: "de", fromId: <screen>, intoId: <the copy> }. The import is unverified in Design, so without BRIDGE_ALLOW_UNVERIFIED it is refused there: use figma_set_text per string.
+5. figma_check_layout on the copy, then fix what the longer words broke in the layout: hug instead of fixed widths, two lines where there was one. Right-to-left languages also mirror the layout: name that in the report if the brief did not plan it.
+
 Evidence (claim ids, for maintainers): [C-360] [C-370] [C-349] [C-350] [C-372] [C-215] [C-391] [C-396]

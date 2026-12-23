@@ -33,6 +33,7 @@ import { registerReview } from "./review.js";
 import { registerSlides } from "./slides.js";
 import { registerStoryboard } from "./storyboard.js";
 import { registerStyle } from "./style.js";
+import { registerTexts } from "./texts.js";
 import { registerTokens } from "./tokens.js";
 import { registerTrust } from "./trust.js";
 
@@ -81,7 +82,7 @@ const IMPLEMENTED_META = ["select", "navigate_page", "zoom_to"] as const;
 
 /** Modify ops implemented so far (spec §12 phase 2). */
 const IMPLEMENTED_MODIFY = [
-  "set_text", "set_text_properties", "set_text_range", "find_replace_text", "rename_node", "batch_rename_nodes", "move_nodes",
+  "set_text", "set_text_properties", "set_text_range", "find_replace_text", "import_texts", "rename_node", "batch_rename_nodes", "move_nodes",
   "resize_nodes", "rotate_nodes", "reorder_nodes", "reparent_nodes", "clone_node",
   "delete_nodes", "group_nodes", "ungroup_nodes", "boolean_nodes", "flatten_nodes", "set_mask", "set_visible", "set_locked", "set_opacity", "set_auto_layout",
   "set_constraints", "swap_component", "detach_instance", "add_component_property", "set_instance_properties", "add_variable_mode", "set_variable_value",
@@ -163,12 +164,13 @@ export function registerTools(
   registerGuide(server, wanted, ledger);
   // Each group registers once and skips the ops the toolset did not select, so
   // BRIDGE_TOOLSET=core registers only the core tier within each group.
-  registerRead(server, bridge, wanted, roles);
+  registerRead(server, bridge, wanted, roles, roots);
   registerCreate(server, bridge, wanted, roles);
   registerModify(server, bridge, wanted, logger, roles);
   registerStyle(server, bridge, wanted);
   registerNavigate(server, bridge, wanted);
   registerTypography(server, bridge, roots, wanted);
+  registerTexts(server, bridge, roots, wanted);
   registerExport(server, bridge, roots, wanted, roles);
   registerTokens(server, bridge, wanted);
   registerComponents(server, bridge, wanted);

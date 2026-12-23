@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **Texts to a file and back: `figma_scan_text_nodes { saveTo }` and `figma_import_texts`.** Every text of a screen goes to a CSV or JSON file for a copy review or a translation, and the edited column comes back to the layers it came from, or to the same places in a copy of the frame. A text someone changed in Figma in the meantime is reported instead of overwritten.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed

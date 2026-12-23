@@ -20,6 +20,7 @@
 | **A whole section or screen** | **figma_create_from_spec** (frames, text, shapes, svg icons, images, instances in one call) |
 | A single container | figma_create_frame (+ figma_set_auto_layout to change it later) |
 | Text | figma_create_text, figma_set_text, figma_find_replace_text |
+| All texts to a file and back (copy review, translation) | figma_scan_text_nodes { saveTo }, then figma_import_texts { path, column }; the import is still unverified in Design, so refused there unless BRIDGE_ALLOW_UNVERIFIED is set; by hand: figma_set_text per id |
 | Typography | figma_get_fonts (what loads: scope "available" filtered by `families` or `query`, never the whole list), figma_suggest_fonts (optional: style names; its ranking is the default to beat), figma_set_text_properties, figma_set_text_range |
 | Icons and images | figma_import_svg, figma_import_image |
 | A layer of this file as a picture (a styleframe into a storyboard panel) | figma_import_image { renderNodeId, nodeId } |

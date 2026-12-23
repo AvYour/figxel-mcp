@@ -98,11 +98,12 @@ const ROLE_OPS: ReadonlySet<string> = new Set(["set_brief", "sign_off"]);
  * The trust ops a batch step may not be (trust spec §2.5, §3): a savepoint is
  * stored by the server (tools/trust.ts), which a step never meets, and a stress
  * test builds, checks and removes copies as an undo step of its own. A rollback
- * is destructive, so batchRefusal refuses it already. Checked in validateSteps,
+ * is destructive, so batchRefusal refuses it already. A text import is read
+ * from its file by the server (tools/texts.ts). Checked in validateSteps,
  * not in batchRefusal, which mirrors the plugin's notBatchable and so changes
  * only together with it.
  */
-const OWN_CALL_OPS: ReadonlySet<string> = new Set(["savepoint", "stress_test"]);
+const OWN_CALL_OPS: ReadonlySet<string> = new Set(["savepoint", "stress_test", "import_texts"]);
 export const MAX_STEPS = 50;
 
 /** Why `op` cannot be a batch step, or null when it can. */

@@ -134,6 +134,16 @@ What to expect:
 - Only what you asked changes. A small edit is one tool call, so it is one undo step ([Undo](#undo-and-what-the-agent-deletes)).
 - A larger change to a design on the canvas, such as *"add a testimonials section in the style of this page"*, runs at the section gear: two directions in words, one build, one critique round.
 
+### A copy review or a translation
+
+> Export the texts of the checkout screens to `checkout.csv` so our translator can add German.
+
+Every text goes to the file with the id of its layer (`figma_scan_text_nodes` with `saveTo`). Add a column for the language, leave `id` and `text` as they are, then:
+
+> Import the `de` column of `checkout.csv` into a copy of the checkout screen.
+
+The texts land in the same places in the copy (`figma_import_texts`). Texts that were changed in Figma in the meantime are listed instead of overwritten.
+
 ### A motion ad or social reel
 
 > Make a 12-second Instagram Reel ad for Slow Wheel's weekend class, 1080×1920 at 30 fps. Audience: people scrolling on a Sunday evening. Message: book a weekend, leave with your own mug. End on the booking URL and the logo.

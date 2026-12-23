@@ -29,9 +29,10 @@ const ROLE_OPS: ReadonlySet<string> = new Set(["set_brief", "sign_off"]);
 /**
  * Trust (2026-10-19): a savepoint marks the undo count between calls, so inside
  * a batch it would mark the middle of one undo step; the stress test builds and
- * removes copies as one undo step of its own. (rollback is destructive.)
+ * removes copies as one undo step of its own. (rollback is destructive.) A
+ * text import reads its file on the server, which a step never meets.
  */
-const SOLO_OPS: ReadonlySet<string> = new Set(["savepoint", "stress_test"]);
+const SOLO_OPS: ReadonlySet<string> = new Set(["savepoint", "stress_test", "import_texts"]);
 export const MAX_STEPS = 50;
 
 /** Why `op` cannot be a batch step, or null when it can. */

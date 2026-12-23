@@ -30,6 +30,7 @@ import { TOKEN_OPS } from "./tokens.js";
 import { TYPOGRAPHY_OPS } from "./typography.js";
 import { VARIABLE_OPS } from "./variable.js";
 import { STRESS_OPS } from "../stress.js";
+import { TEXTS_OPS } from "../texts.js";
 import { TRUST_OPS } from "../trust.js";
 
 // create_from_spec's board types (sticky, shape, table, code, connector) are
@@ -74,6 +75,7 @@ export const PLUGIN_OPS: Record<string, PluginOp> = {
   ...ASSET_OPS,
   ...SHAPE_OPS,
   ...TOKEN_OPS,
+  ...TEXTS_OPS,
   ...MOTION_OPS,
   ...MOTION_PLAN_OPS,
   ...MOTION_SNAPSHOT_OPS,
