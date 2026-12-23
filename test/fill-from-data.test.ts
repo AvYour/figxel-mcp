@@ -99,6 +99,13 @@ describe("fill_from_data — plugin op", () => {
     expect(list.children.map((c) => [c.x, c.y])).toEqual([[0, 0], [220, 0], [440, 0]]);
   });
 
+  it("names match across case, spaces and marks, in any alphabet", async () => {
+    Object.assign(text("x", card), { name: "Größe (cm)" });
+    Object.assign(text("y", card), { name: "\u4fa1\u683c" });
+    const r = await fill({ nodeId: card.id, records: [{ "größe_cm": 12, "\u4fa1\u683c": 900 }] });
+    expect(r.filled).toEqual({ "größe_cm": ["Größe (cm)"], "\u4fa1\u683c": ["\u4fa1\u683c"] });
+  });
+
   it("component properties win over the text layer of the same name, by their type", async () => {
     const set: Any[] = [];
     const button = node("INSTANCE", card, {

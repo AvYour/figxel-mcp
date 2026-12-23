@@ -36,8 +36,14 @@ const message = (err: unknown) => (err instanceof Error ? err.message : String(e
 export const FILL_MAX_ROWS = 200;
 const PLACEHOLDER = /\{\{\s*([^{}]+?)\s*\}\}/g;
 
-/** "Unit price", "unit_price" and "UnitPrice" are one name. */
-const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+/** "Unit price", "unit_price" and "UnitPrice" are one name. ASCII marks and spaces go, rather than \p{L} stay: the sandbox targets ES2017. */
+const plain = (s: string) => s.toLowerCase().replace(/[\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\xbf\u2000-\u206f]+/g, "");
+/** The names between {{ and }} in a text. */
+function placeholders(text: string): string[] {
+  const out: string[] = [];
+  text.replace(PLACEHOLDER, (whole, name: string) => (out.push(name), whole));
+  return out;
+}
 const shown = (key: string) => key.split("#")[0]!;
 
 // ── the places in an item ───────────────────────────────────────────────────
@@ -125,8 +131,8 @@ function usedBy(plan: readonly Step[], names: readonly string[]): Record<string,
   };
   for (const { slot, column } of plan) {
     if (column !== undefined) add(column, slot.name);
-    else if (slot.kind === "text") for (const m of slot.template!.matchAll(PLACEHOLDER)) {
-      const hit = names.find((n) => plain(n) === plain(m[1]!));
+    else if (slot.kind === "text") for (const name of placeholders(slot.template!)) {
+      const hit = names.find((n) => plain(n) === plain(name));
       if (hit) add(hit, slot.name);
     }
   }
