@@ -523,7 +523,7 @@ A refusal is `UNSUPPORTED` naming the editor and the file, with `partial: { crea
 | `figma_save_screenshots` | yes | yes | yes | |
 | `figma_export_frames_to_pdf` | yes | yes | yes | |
 | `figma_download_assets` | yes | yes | yes | |
-| `figma_export_tokens` | yes | unmeasured | unmeasured | Reads what `figma_get_variable_defs` and `figma_get_styles` read, so it takes their row |
+| `figma_export_tokens` | unmeasured | unmeasured | unmeasured | New, and a read, so it already runs; a recorded live run turns the Design cell yes |
 | `figma_export_video` | yes | no | no | Video export runs only in Design files `[C-133]`; for a still, `figma_export_node` |
 | `figma_review_video` | yes | yes | yes | Answered by the bridge from a video file; Figma is never asked |
 | `figma_analyze_audio` | yes | yes | yes | Held back (`BRIDGE_ENABLE_AUDIO`). Answered by the bridge from an audio file; Figma is never asked |
