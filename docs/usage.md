@@ -122,7 +122,7 @@ What to expect:
 - The agent first reads what the file has (`figma_get_styles`, `figma_get_variable_defs`) and decides whose system it is: it applies your own, and treats another brand's styles as reference only.
 - Then, in order: a variable collection with a whole token family per call, with scopes and code names; colour, text and effect styles; components with properties and variants; the Dark values of each variable.
 - Variable modes are a paid-plan feature: in a Starter file Figma refuses the second mode, and the agent reports it `[C-047]`. The Plugin API keeps every plan limit `[C-045]`.
-- Library components, styles and variables are imported by key (`figma_import_library_assets`), read from a screen that uses them or from the library file open in Figma too.
+- Library components, styles and variables are imported by key (`figma_import_library_assets`), read from a screen that uses them. To find any component of a library by name, open the library file once and say *"Save this file as a library"* (`figma_library_catalog`); save it again after the library changes.
 
 ### Editing an existing design
 

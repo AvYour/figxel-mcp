@@ -62,7 +62,7 @@ interface PropertyDef {
 type Defs = Record<string, PropertyDef>;
 
 /** componentPropertyDefinitions of a node that owns them — never a variant [C-114]. Throws whatever Figma throws. */
-function readDefs(owner: NodeLikeW): Defs {
+export function readDefs(owner: NodeLikeW): Defs {
   const d = (owner as unknown as { componentPropertyDefinitions?: Defs }).componentPropertyDefinitions;
   return d && typeof d === "object" ? d : {};
 }
@@ -1177,7 +1177,7 @@ const importLibraryAssets: PluginOp = {
 type FindAll = (criteria: { types: string[] }) => NodeLike[];
 
 /** COMPONENT and COMPONENT_SET nodes under `root`: the indexed find where it exists (typings 6985), else a walk. */
-async function componentsIn(root: NodeLike, ctx: OpContext): Promise<NodeLike[]> {
+export async function componentsIn(root: NodeLike, ctx: OpContext): Promise<NodeLike[]> {
   const find = (root as unknown as { findAllWithCriteria?: FindAll }).findAllWithCriteria;
   if (typeof find === "function") return find.call(root, { types: ["COMPONENT", "COMPONENT_SET"] });
   const out: NodeLike[] = [];

@@ -98,6 +98,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   suggest_fonts: everywhere(),
   check_layout: everywhere(),
   get_library_variables: designOnlySoFar(),
+  // Reads as get_local_components and get_styles do, plus getPublishStatusAsync; no live run yet.
+  library_catalog: row(U, U, U),
   get_component: designOnlySoFar(),
   get_motion_context: row("yes", "no", "no", { why: MOTION_WHY }),
   // A read, so it runs; Design turns yes from spikes/results/live-check-motion.json.

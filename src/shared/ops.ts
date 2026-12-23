@@ -28,7 +28,7 @@ const BY_GROUP: Record<Group, readonly string[]> = {
     "get_metadata", "get_design_context", "get_node", "get_selection", "get_nodes_info",
     "get_variable_defs", "get_styles", "get_local_components", "get_fonts", "search_nodes",
     "scan_nodes_by_types", "scan_text_nodes", "get_pages", "get_annotations", "get_reactions", "suggest_fonts", "check_layout",
-    "get_library_variables", "get_component", "get_motion_context", "check_motion", "get_slide_grid", "get_brief",
+    "get_library_variables", "library_catalog", "get_component", "get_motion_context", "check_motion", "get_slide_grid", "get_brief",
     // Trust (trust spec §2.4): the server's journal of write calls, with what the plugin saw people change.
     "get_changes",
   ],

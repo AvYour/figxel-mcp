@@ -22,6 +22,7 @@ import { registerTypography } from "./typography.js";
 import { registerEval } from "./eval.js";
 import { registerExport } from "./export.js";
 import { registerFigjam } from "./figjam.js";
+import { registerLibraryCatalog } from "./library-catalog.js";
 import { registerModify } from "./modify.js";
 import type { VideoJobs } from "../video-jobs.js";
 import { registerMotion } from "./motion.js";
@@ -41,7 +42,7 @@ const IMPLEMENTED_READ = [
   "get_metadata", "get_pages", "get_node", "get_nodes_info", "get_selection", "get_design_context",
   "search_nodes", "scan_nodes_by_types", "scan_text_nodes", "get_styles", "get_variable_defs",
   "get_local_components", "get_fonts", "get_annotations", "get_reactions", "check_layout", "suggest_fonts",
-  "get_library_variables", "get_component", "get_motion_context", "check_motion", "get_slide_grid", "get_brief",
+  "get_library_variables", "library_catalog", "get_component", "get_motion_context", "check_motion", "get_slide_grid", "get_brief",
   "get_changes",
 ] as const;
 
@@ -172,6 +173,7 @@ export function registerTools(
   registerExport(server, bridge, roots, wanted, roles);
   registerTokens(server, bridge, wanted);
   registerComponents(server, bridge, wanted);
+  registerLibraryCatalog(server, bridge, roots, wanted);
   registerMotion(server, bridge, roots, wanted, { media, maxWaitS: config.videoMaxWaitS, process: motion, roles, ...(videoJobs ? { jobs: videoJobs } : {}) });
   registerMotionPlan(server, bridge, wanted, motion, roles);
   registerCheckMotion(server, bridge, wanted, motion);

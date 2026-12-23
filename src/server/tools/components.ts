@@ -72,7 +72,7 @@ export function registerComponents(server: McpServer, bridge: Bridge, wanted: (o
     "Bring published library assets into this file by key — components, component sets, styles, variables — and get " +
       "the local ids every other tool takes: figma_create_instance / figma_swap_component `componentId`, " +
       "figma_apply_style_to_node `styleId`, figma_bind_variable_to_node `variableId`. Keys come off an existing screen " +
-      "(figma_get_design_context, figma_get_component) or from the library file opened as another session. Only " +
+      "(figma_get_design_context, figma_get_component), from figma_library_catalog, or from the library file opened as another session. Only " +
       "published assets import; each one that does not carries Figma's reason: `items: [{ key, kind, ok, id?, name?, " +
       "type?, error? }]`. To place a single library component, figma_create_instance `componentKey` imports it itself.",
     {

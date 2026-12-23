@@ -5,7 +5,7 @@ Order matters: variables before styles, styles before components, and every comp
 ## 0. Read what exists — always first
 - figma_get_variable_defs: collections, modes, values, scopes, codeSyntax. Copy the file's naming ("color/bg/default" or "Colors/Background"), its scope habits and its mode names; never start a second scheme.
 - figma_get_styles and figma_get_local_components: what is there, with values, keys and variant properties.
-- Team libraries: figma_get_library_variables lists their variables by collection key; figma_import_library_assets { assets: [{ kind, key }] } imports a component, set, style or variable. Keys come from figma_get_design_context (componentsUsed, stylesUsed, variablesUsed) on a screen that uses them, or from the library file opened in a second session.
+- Team libraries: figma_get_library_variables lists their variables by collection key; figma_import_library_assets { assets: [{ kind, key }] } imports a component, set, style or variable. Keys come from figma_get_design_context (componentsUsed, stylesUsed, variablesUsed) on a screen that uses them, or from figma_library_catalog { query }, once the library file has been open and saved with { save: true }.
 Exit: you can name each existing token family and its naming pattern.
 
 ## 1. Foundations — primitives, then semantic aliases

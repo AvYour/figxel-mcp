@@ -16,7 +16,7 @@
 | One node / several nodes | figma_get_node, figma_get_nodes_info |
 | Find things | figma_search_nodes, figma_scan_nodes_by_types, figma_scan_text_nodes |
 | The design system | figma_get_design_context (stylesUsed, incl. library), figma_get_styles (local, with values), figma_get_variable_defs (values per mode; { nodeId } for one screen's tokens), figma_get_local_components, figma_get_component, figma_get_fonts |
-| Team libraries | figma_get_library_variables, figma_import_library_assets (components, sets, styles, variables by key) |
+| Team libraries | figma_library_catalog (components and styles by name, from the libraries saved with `save: true`), figma_get_library_variables, figma_import_library_assets (components, sets, styles, variables by key) |
 | **A whole section or screen** | **figma_create_from_spec** (frames, text, shapes, svg icons, images, instances in one call) |
 | A single container | figma_create_frame (+ figma_set_auto_layout to change it later) |
 | Text | figma_create_text, figma_set_text, figma_find_replace_text |

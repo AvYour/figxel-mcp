@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **`figma_library_catalog`: library components and styles by name.** A plugin cannot list what a team library holds, so an agent only knew the components a file already used. Open the library file once and save it; after that any file can search it and gets the key, variants and properties to place an instance.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed
