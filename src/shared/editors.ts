@@ -282,6 +282,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   save_screenshots: everywhere(),
   export_frames_to_pdf: everywhere(),
   download_assets: everywhere(),
+  // A read of get_variable_defs' and get_styles' own sources, so it takes their row.
+  export_tokens: designOnlySoFar(),
   export_video: row("yes", "no", "no", {
     why: VIDEO_WHY,
     instead: { figjam: STILL, slides: `${STILL}, or the deck as a PDF with figma_export_frames_to_pdf` },

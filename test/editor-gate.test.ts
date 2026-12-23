@@ -96,8 +96,9 @@ describe("the editor table", () => {
     // whose one write that run measured too, and the three audio tools, which work on files
     // (generate_audio's nodeId goes through check_motion's own row); then the role process's three:
     // figma_get_brief reads, figma_set_brief and figma_sign_off write as the motion plan does; then
-    // trust's four, yes ahead of spikes/live-trust.mjs as the role tools are.
-    expect(notYes("yes")).toHaveLength(126);
+    // trust's four, yes ahead of spikes/live-trust.mjs as the role tools are; then figma_export_tokens,
+    // which reads what get_variable_defs and get_styles read.
+    expect(notYes("yes")).toHaveLength(127);
     expect(["analyze_audio", "add_audio", "generate_audio"].map((op) => EDITOR_SUPPORT[op])).toEqual([
       { figma: "yes", figjam: "yes", slides: "yes" },
       { figma: "yes", figjam: "yes", slides: "yes" },

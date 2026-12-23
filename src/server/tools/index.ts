@@ -33,6 +33,7 @@ import { registerReview } from "./review.js";
 import { registerSlides } from "./slides.js";
 import { registerStoryboard } from "./storyboard.js";
 import { registerStyle } from "./style.js";
+import { registerTokenExport } from "./token-export.js";
 import { registerTokens } from "./tokens.js";
 import { registerTrust } from "./trust.js";
 
@@ -58,7 +59,7 @@ const IMPLEMENTED_CREATE = [
 
 /** Export ops implemented so far (spec §12 phase 1: figma_export_node). */
 const IMPLEMENTED_EXPORT = [
-  "export_node", "save_screenshots", "export_frames_to_pdf", "download_assets", "export_video", "review_video",
+  "export_node", "save_screenshots", "export_frames_to_pdf", "download_assets", "export_tokens", "export_video", "review_video",
 ] as const;
 
 /**
@@ -171,6 +172,7 @@ export function registerTools(
   registerTypography(server, bridge, roots, wanted);
   registerExport(server, bridge, roots, wanted, roles);
   registerTokens(server, bridge, wanted);
+  registerTokenExport(server, bridge, roots, wanted);
   registerComponents(server, bridge, wanted);
   registerMotion(server, bridge, roots, wanted, { media, maxWaitS: config.videoMaxWaitS, process: motion, roles, ...(videoJobs ? { jobs: videoJobs } : {}) });
   registerMotionPlan(server, bridge, wanted, motion, roles);

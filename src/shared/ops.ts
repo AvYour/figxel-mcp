@@ -65,7 +65,7 @@ const BY_GROUP: Record<Group, readonly string[]> = {
     // rollback undoes back to one; a stress test builds copies and removes them.
     "savepoint", "rollback", "stress_test",
   ],
-  export: ["export_node", "save_screenshots", "export_frames_to_pdf", "download_assets", "export_video", "review_video"],
+  export: ["export_node", "save_screenshots", "export_frames_to_pdf", "download_assets", "export_tokens", "export_video", "review_video"],
   // Held back from the release on 2026-10-14 (the owner judged the generated
   // sound not good enough yet, and the licensed-files path is not built):
   // registered only with BRIDGE_ENABLE_AUDIO=1, as `eval` is only with

@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **`figma_export_tokens`: the file's design tokens as code.** Every local variable with its modes, and the paint, text and effect styles, written to a CSS file, a Tailwind CSS v4 theme or design-token JSON, so an agent no longer reads each value and types it again. Aliases stay references, a mode's block holds on any element of the page, and the code names set in Figma are kept. A re-run replaces its own file and refuses one it did not write.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed

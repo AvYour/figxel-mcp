@@ -26,6 +26,7 @@ import { SHAPE_OPS } from "./shapes.js";
 import { SLIDES_OPS } from "./slides.js";
 import { STORYBOARD_OPS } from "./storyboard.js";
 import { STYLE_OPS } from "./style.js";
+import { TOKEN_EXPORT_OPS } from "./token-export.js";
 import { TOKEN_OPS } from "./tokens.js";
 import { TYPOGRAPHY_OPS } from "./typography.js";
 import { VARIABLE_OPS } from "./variable.js";
@@ -74,6 +75,7 @@ export const PLUGIN_OPS: Record<string, PluginOp> = {
   ...ASSET_OPS,
   ...SHAPE_OPS,
   ...TOKEN_OPS,
+  ...TOKEN_EXPORT_OPS,
   ...MOTION_OPS,
   ...MOTION_PLAN_OPS,
   ...MOTION_SNAPSHOT_OPS,

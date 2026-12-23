@@ -12,6 +12,6 @@ Write a rules section once, so every later design-to-code run in this project ma
    - The flow: figma_get_design_context → figma_export_node (the visual target, never an asset) → figma_download_assets { nodeIds, dir: <the project's asset folder> } → implement → render and compare. `dir` must sit inside the export directory or a BRIDGE_EXPORT_ROOTS entry, so the rule also says the asset folder must be listed in BRIDGE_EXPORT_ROOTS; without `dir` the files land in the export directory.
    - Layout: which layout primitives auto-layout maps to.
    - Components: their folder and naming, and a table "Figma component → code component" for those that exist.
-   - Tokens: a table "Figma variable or style → code token" (codeSyntax where set), and what must never be hardcoded: colours, spacing, radii, type.
+   - Tokens: a table "Figma variable or style → code token" (codeSyntax where set), and what must never be hardcoded: colours, spacing, radii, type. When the project has no token file of its own, figma_export_tokens writes one (CSS, a Tailwind theme or JSON); the rule then names that file, says it is generated, and that a re-run replaces it.
    - Assets: where downloaded images and icons go, and that no icon package is added.
 4. Show the user the section and the file it went into.

@@ -39,6 +39,7 @@
 | Check | figma_check_layout (audits tokens, names, fonts, craft, tells, handoff, a11y, states, copy, system; `briefId` for the brief's platform, viewport, screens and system; `safeArea`, `minTextSize`), figma_export_node (one view at a time: the default cap to read it, `maxSize` about its long side ÷ 8 to squint; `final: true` for a delivery, after a passing figma_sign_off) |
 | **Real content against a screen**: translation growth, long names, big numbers, many and no list items | figma_stress_test (`nodeId`; `cases` expand, long, numbers, many, empty, all by default; `audits` beside craft; reports what each case broke, then deletes its copies unless `keep: true`) |
 | Assets for code | figma_download_assets (renders + original image bytes) |
+| Tokens for code | figma_export_tokens (CSS, Tailwind v4 or design-token JSON, written to a file; never retype values from a read) |
 | Show the user | figma_select, figma_zoom_to (figma_sign_off does both on a pass) |
 | Remove your own work | figma_delete_nodes (ids you created) |
 | Prototype | figma_set_reactions, figma_get_reactions, figma_set_scroll_behavior, figma_set_prototype_flows |

@@ -111,7 +111,7 @@ This needs an AI app that can read your project's files. What to expect:
 - Local images can be imported only from the exports folder or a folder listed in `BRIDGE_EXPORT_ROOTS` ([Configuration](configuration.md)), so the agent asks you to add the folder, or copies the file there.
 - One question you will get: when a value in the code and a Figma token disagree, it asks which one wins.
 
-The other direction works too: paste a Figma link and ask the agent to implement the design in your stack. It reads the design and its render, downloads the assets (`figma_download_assets`), and compares its result with the render.
+The other direction works too: paste a Figma link and ask the agent to implement the design in your stack. It reads the design and its render, downloads the assets (`figma_download_assets`), and compares its result with the render. When your project has no token file yet, ask for one: *"Export this file's tokens to `src/styles/tokens.css`"* writes the variables, modes and styles as CSS, a Tailwind theme or JSON (`figma_export_tokens`).
 
 ### A design system and tokens
 
