@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **`figma_fix_findings`: the fixes with one certain answer, applied.** Raw colours, spacing and radii that equal exactly one variable or style meant for that use are bound to it across a frame, a text set exactly like one text style gets it, and a text that runs past its column wraps. Where several tokens match, it lists them instead of guessing.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed

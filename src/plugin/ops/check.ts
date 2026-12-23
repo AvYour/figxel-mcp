@@ -146,7 +146,7 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 /** A node's members as checkLayout reads them: the node itself in Design, its guarded view elsewhere. */
 type View = (n: NodeLike) => Any;
 
-function rect(n: unknown): Rect | null {
+export function rect(n: unknown): Rect | null {
   const b = field<Rect | null>(n, "absoluteBoundingBox");
   return b && Number.isFinite(b.width) ? b : null;
 }
@@ -331,7 +331,7 @@ const FLOW_LAYOUT = new Set(["HORIZONTAL", "VERTICAL", "GRID"]);
 const STACKABLE = new Set(["FRAME", "COMPONENT", "INSTANCE"]);
 
 /** True when `n` sits inside an INSTANCE: its text and paint come from a component. */
-function insideInstance(n: NodeLike): boolean {
+export function insideInstance(n: NodeLike): boolean {
   for (let p = n.parent as NodeLike | null | undefined; p; p = p.parent as NodeLike | null | undefined) {
     if (p.type === "INSTANCE") return true;
   }
@@ -387,7 +387,7 @@ function layerOf(n: NodeLike, a: Any, box: Rect, order: number, parent: Any | un
  * deliverable once the work is listed, and the root is never skipped. Cheap:
  * one shared-data read per node, a parse only where a brief is.
  */
-function isBriefNote(n: NodeLike, a: Any): boolean {
+export function isBriefNote(n: NodeLike, a: Any): boolean {
   const get = a.getSharedPluginData;
   if (typeof get !== "function") return false;
   let raw: unknown;
@@ -663,7 +663,7 @@ async function duplicateNames(page: NodeLike, add: (n: NodeLike, kind: string, s
 type Add = (n: NodeLike, kind: string, severity: Severity, detail: string) => void;
 
 /** How far `box` runs past `outer` on each side, as "12 px right" phrases (over 1 px only). */
-function overSides(box: Rect, outer: Rect): string[] {
+export function overSides(box: Rect, outer: Rect): string[] {
   const over = {
     left: outer.x - box.x,
     right: box.x + box.width - (outer.x + outer.width),

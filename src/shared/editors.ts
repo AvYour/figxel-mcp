@@ -234,6 +234,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   set_layout_grids: designOnlySoFar(),
   apply_style_to_node: designOnlySoFar(),
   bind_variable_to_node: designOnlySoFar(),
+  // Binds and styles with the calls of the two above, on what it matched itself; no live run yet.
+  fix_findings: row(U, U, U),
   set_reactions: designOnlySoFar(),
   remove_reactions: designOnlySoFar(),
   set_variable_mode: designOnlySoFar(),

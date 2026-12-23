@@ -2,7 +2,7 @@
 
 The complete reference for every tool the Figxel MCP server exposes. **This document is the source of truth for the tool list and its counts** — the spec and README point here, and `scripts/check-docs.mjs` verifies that heading counts match table rows.
 
-**Count: 144 tools in the catalog → 140 registered by default** (`figma_eval` is only registered when `BRIDGE_ALLOW_EVAL=1`, and the three tools of the held-back `audio` group only when `BRIDGE_ENABLE_AUDIO=1`).
+**Count: 145 tools in the catalog → 141 registered by default** (`figma_eval` is only registered when `BRIDGE_ALLOW_EVAL=1`, and the three tools of the held-back `audio` group only when `BRIDGE_ENABLE_AUDIO=1`).
 
 | Group | Count | Nature |
 |---|---|---|
@@ -10,7 +10,7 @@ The complete reference for every tool the Figxel MCP server exposes. **This docu
 | read | 24 | Reads the document |
 | create | 34 | Writes the document |
 | modify | 47 | Writes the document |
-| style | 24 | Writes the document |
+| style | 25 | Writes the document |
 | export | 6 | Reads the document or a rendered file, writes files to disk |
 | audio | 3 | Held back from the release, opt-in: sound files on disk |
 | eval | 1 | Escape hatch, opt-in |
@@ -298,7 +298,7 @@ Every tool in this group accepts `idempotencyKey?`. In FigJam and Slides a node 
 
 ---
 
-## style (24)
+## style (25)
 
 Every tool in this group accepts `idempotencyKey?`.
 
@@ -312,6 +312,7 @@ Every tool in this group accepts `idempotencyKey?`.
 | `figma_set_layout_grids` | `nodeIds[]`, `grids[]` — `{ pattern: columns\|rows\|grid, count?, gutter?, margin?, alignment?, sectionSize?, color?, visible? }` | Replace layout grids (`layoutGrids` `[C-083]`); `[]` removes them. Editor-only guides, never exported. | JS |
 | `figma_apply_style_to_node` | `nodeIds[]`, `styleId` \| `styleName`, `type?` (`fill`/`stroke`/`text`/`effect`/`grid`) | Apply a local style by id or name. `type` picks between same-named styles of different kinds, and applies a paint style as the stroke. | JS |
 | `figma_bind_variable_to_node` | `nodeIds[]`, `field`, `variableId` \| `variableName`, `index?` (0) | Bind a variable to a node property: `fill` / `stroke` (COLOR; `index` picks the paint, which must be SOLID — a gradient or image is refused, not replaced), `radius`, `gap`, `padding`, `width`, `height`, `opacity`, `effect.color` / `effect.radius` / `effect.spread` / `effect.offsetX` / `effect.offsetY` and `grid.count` / `grid.gutterSize` / `grid.offset` / `grid.sectionSize` (with `index`) `[C-108]`, on text the text fields (`fontSize`, `fontFamily`, `fontStyle`, `fontWeight`, …), whose fonts are loaded first — `fontSize` and `fontFamily` bind on a text node, measured `[C-109]` — and whose refusal Figma gives per item, or any Figma bindable field. A library variable binds by the id `figma_get_variable_defs` { `nodeId` } reports. | JS |
+| `figma_fix_findings` | `nodeId?` \| `nodeIds?` (1–100; default the selection, never the page unless its id is passed), `kinds?` (`unbound_color`/`unbound_spacing`/`unbound_radius`/`unstyled_text`/`text_overflow`)[], `dryRun?` (false), `maxNodes?` (3000) | **Apply the fixes that have one certain answer.** A raw solid colour, a gap, padding or corner radius equal to exactly one token meant for that use is bound to it; a text set exactly like one local text style (font, size, line height, spacing, case, decoration, paragraph values) gets that style; a hugging text that runs past a column with a width of its own fills it and wraps. What a token is meant for: its scopes; where they allow everything, a role in its name (`text/…`, `border/…`, `bg/…`, `icon/…`), and for numbers a name or collection that says spacing or radius. Values are compared in the layer's own mode. An alias goes before the variable it points at, a paint style before the variable it is built on. Local tokens, and the library variables Figma infers for the value. Several matches change nothing: `undecided` lists them with their `options`. Values no token has are counted in `unmatched`. Hidden layers, brief blocks, instances and what is inside them are left. Returns `fixed`, `counts` per kind, `items` (`change`: from → to, the first 100), `undecided?`, `failed?`. | JS |
 | `figma_set_reactions` | `nodeId`, `reactions` (a JSON array) | Set prototype reactions (`setReactionsAsync`). Figma's own Reaction shape, or shorthand: `{ "trigger": "ON_CLICK", "action": { "type": "NODE", "destinationId": …, "transition": "SMART_ANIMATE", "duration": 0.3 } }` — duration in seconds `[C-056]`; a trigger's `timeout` / `delay` is in milliseconds `[C-122]` (`{ "type": "AFTER_TIMEOUT", "timeout": 2000 }` waits 2 s). A NAVIGATE to the frame containing the source is refused by Figma `[C-058]`. | JS |
 | `figma_remove_reactions` | `nodeId` | Remove all reactions. | JS |
 | `figma_set_variable_mode` | `nodeIds[]` (1–500), `collectionId?` \| `collectionName?`, `mode?` (name or id) \| `clear?: true` (exactly one) | Show nodes in a chosen mode of a collection — Dark on this screen, Light on that one: frames, components, sections and pages pin a mode and everything inside follows; without it every node uses the default mode. `clear` removes the pin. Object overload only `[C-105]`; fonts of text inside are loaded first; a single-mode collection (Starter `[C-047]`) carries a `note`. | JS |
@@ -502,6 +503,7 @@ A refusal is `UNSUPPORTED` naming the editor and the file, with `partial: { crea
 | `figma_set_layout_grids` | yes | unmeasured | unmeasured | |
 | `figma_apply_style_to_node` | yes | unmeasured | unmeasured | |
 | `figma_bind_variable_to_node` | yes | unmeasured | unmeasured | |
+| `figma_fix_findings` | unmeasured | unmeasured | unmeasured | New: binds with the calls of the two rows above, but not run live yet |
 | `figma_set_reactions` | yes | unmeasured | unmeasured | |
 | `figma_remove_reactions` | yes | unmeasured | unmeasured | |
 | `figma_set_variable_mode` | yes | unmeasured | unmeasured | |

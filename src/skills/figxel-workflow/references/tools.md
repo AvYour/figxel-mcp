@@ -33,6 +33,7 @@
 | Layout grids | figma_set_layout_grids, figma_create_grid_style |
 | Tokens | figma_create_variables (a family per call), figma_set_variable_properties (scopes, codeSyntax), figma_update_variable_collection, figma_apply_style_to_node, figma_bind_variable_to_node, figma_create_variable…, figma_create_…_style, figma_update_style |
 | Show a mode (e.g. Dark) | figma_set_variable_mode |
+| Bind the raw values that match one token | figma_fix_findings (`dryRun` first; `undecided` is yours to settle); still unverified in Design, so its writes are refused there unless BRIDGE_ALLOW_UNVERIFIED is set; by hand: figma_check_layout { audit: ["tokens"] }, then figma_bind_variable_to_node |
 | Arrange | figma_move_nodes (x and y written together and read back), figma_resize_nodes (width, height, sizing), figma_rotate_nodes, figma_reorder_nodes, figma_reparent_nodes, figma_group_nodes, figma_set_constraints |
 | Duplicate | figma_clone_node (lands right after its source) |
 | **A polish pass** (many small edits, one undo) | figma_batch (`itemsFailed` lists nodes a step could not change) |

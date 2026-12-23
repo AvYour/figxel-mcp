@@ -90,7 +90,7 @@ describe("the editor table", () => {
       "set_slide_properties", "set_slide_transition",
     ]);
     // A new tool starts unmeasured until its spike records it under spikes/results/.
-    expect(notYes("unmeasured")).toEqual(["check_motion", "create_animatic", "fit_sections"]);
+    expect(notYes("unmeasured")).toEqual(["check_motion", "create_animatic", "fit_sections", "fix_findings"]);
     // The whole catalog before FigJam and Slides, plus figma_review_video, which never reaches Figma,
     // figma_create_storyboard, measured by spikes/results/live-storyboard.json, figma_set_motion_plan,
     // whose one write that run measured too, and the three audio tools, which work on files
@@ -517,7 +517,7 @@ describe("figma_status per session", () => {
     expect(design!.unavailableTools).toContain("figma_create_stickies");
     expect(design!.unavailableTools).toContain("figma_get_slide_grid");
     expect(design!.unavailableTools).not.toContain("figma_create_page");
-    expect(design!.unverifiedTools).toBe(3); // figma_fit_sections, figma_check_motion, figma_create_animatic
+    expect(design!.unverifiedTools).toBe(4); // figma_fit_sections, figma_check_motion, figma_create_animatic, figma_fix_findings
     expect(board!.unavailableTools).toContain("figma_create_slides");
     expect(board!.editor).toBe("FigJam");
     expect(board!.unavailableTools).toContain("figma_create_page");
