@@ -112,6 +112,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   // the page it watches. Design yes ahead of spikes/live-trust.mjs (spec §5),
   // for the reason the trust writes below give; a read runs in FigJam and Slides anyway.
   get_changes: designOnlySoFar(),
+  // Answered by the bridge from the bundled icons; Figma is never asked.
+  search_icons: everywhere(),
   // create — createPage in FigJam [C-142] and createSection in Slides [C-137] are contradicted, so unmeasured.
   create_from_spec: designOnlySoFar(),
   create_frame: designOnlySoFar(),
@@ -133,6 +135,8 @@ export const EDITOR_SUPPORT: Readonly<Record<string, EditorRow>> = {
   create_text_style: row("yes", "no", "no", { why: STYLES_WHY }),
   create_effect_style: row("yes", "no", "no", { why: STYLES_WHY }),
   import_svg: designOnlySoFar(),
+  // Keeps each icon as a component; no live run yet.
+  insert_icon: row(U, "no", U, { why: COMPONENTS_WHY, instead: { figjam: "place the drawing with figma_import_svg" } }),
   import_image: designOnlySoFar(),
   create_variables: designOnlySoFar(),
   create_grid_style: row("yes", "no", "no", { why: STYLES_WHY }),

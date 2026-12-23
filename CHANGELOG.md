@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **`figma_search_icons` and `figma_insert_icon`: icons by name.** Heroicons 2.2.0 (MIT) ships inside the package: 24 px outline, and solid at 24, 20 and 16 px. Search by name or by meaning ("log out", "warning"); the first use of an icon makes a component on an "Icons" page and every use is an instance, its colour bound to a token when one is given.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed

@@ -63,7 +63,7 @@ Both are named on the direction card before any face or hex (section `directions
 - **Outline at rest, filled when active or selected:** the current tab, a favourite that is on.
 - **Stroke matched to the text beside it:** in a close-up render the icon's lines weigh what the label's stems weigh.
 - **Bare by default:** no tinted chip behind an icon unless the brief gives it a job, such as a category colour.
-- **Heroicons:** outline exists only at 24 px; at 20 and 16 px take the 20 or 16 px solid set. A small icon is then solid at rest and marks its active state another way: the accent, a weight, an indicator.
+- **Heroicons:** outline exists only at 24 px; at 20 and 16 px take the 20 or 16 px solid set (figma_insert_icon). A small icon is then solid at rest and marks its active state another way: the accent, a weight, an indicator.
 
 ## Copy
 

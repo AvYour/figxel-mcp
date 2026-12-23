@@ -107,7 +107,7 @@ For something smaller, ask for less: *"Add a FAQ section under the pricing table
 This needs an AI app that can read your project's files. What to expect:
 
 - Content and fonts come from the code, never invented. The agent checks that Figma has the code's fonts (`figma_get_fonts`) and flags any text that fell back to another font.
-- Components the file already has are reused as instances; a new one becomes a component once, then instances. Your SVG icons are imported as they are (`figma_import_svg`), never redrawn.
+- Components the file already has are reused as instances; a new one becomes a component once, then instances. Your SVG icons are imported as they are (`figma_import_svg`), never redrawn. Without a set of your own, icons come from Heroicons by name (`figma_search_icons`, `figma_insert_icon`), each kept once as a component on an "Icons" page.
 - Local images can be imported only from the exports folder or a folder listed in `BRIDGE_EXPORT_ROOTS` ([Configuration](configuration.md)), so the agent asks you to add the folder, or copies the file there.
 - One question you will get: when a value in the code and a Figma token disagree, it asks which one wins.
 

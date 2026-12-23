@@ -31,13 +31,15 @@ const BY_GROUP: Record<Group, readonly string[]> = {
     "get_library_variables", "get_component", "get_motion_context", "check_motion", "get_slide_grid", "get_brief",
     // Trust (trust spec §2.4): the server's journal of write calls, with what the plugin saw people change.
     "get_changes",
+    // Icons by name, from the bundled Heroicons (role quality plan W8).
+    "search_icons",
   ],
   create: [
     "create_from_spec", "create_frame", "create_text", "create_rectangle", "create_ellipse",
     "create_line", "create_polygon", "create_star", "create_vector",
     "create_section", "create_page", "create_instance", "convert_to_component", "combine_as_variants",
     "create_variable_collection", "create_variable", "create_paint_style", "create_text_style",
-    "create_effect_style", "import_svg", "import_image",
+    "create_effect_style", "import_svg", "insert_icon", "import_image",
     "create_variables", "create_grid_style", "import_library_assets", "create_slot",
     "create_stickies", "create_shapes_with_text", "create_connectors", "create_table", "create_code_block", "create_link_preview",
     "create_slides", "create_storyboard", "create_animatic",
@@ -89,7 +91,7 @@ const DESTRUCTIVE = new Set([
 // review_video reads a file the bridge already wrote, and the audio tools read and write
 // files on this machine: none has a plugin op. generate_audio { nodeId } reads the frame
 // through check_motion's op, which the editor gate judges as itself.
-const BRIDGE_ONLY = new Set(["status", "get_guide", "review_video", "analyze_audio", "add_audio", "generate_audio"]);
+const BRIDGE_ONLY = new Set(["status", "get_guide", "search_icons", "review_video", "analyze_audio", "add_audio", "generate_audio"]);
 
 export const OPS: ReadonlyMap<string, OpInfo> = new Map(
   GROUPS.flatMap((group) =>

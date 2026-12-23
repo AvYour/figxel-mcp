@@ -22,6 +22,7 @@ import { registerTypography } from "./typography.js";
 import { registerEval } from "./eval.js";
 import { registerExport } from "./export.js";
 import { registerFigjam } from "./figjam.js";
+import { registerIcons } from "./icons.js";
 import { registerModify } from "./modify.js";
 import type { VideoJobs } from "../video-jobs.js";
 import { registerMotion } from "./motion.js";
@@ -42,7 +43,7 @@ const IMPLEMENTED_READ = [
   "search_nodes", "scan_nodes_by_types", "scan_text_nodes", "get_styles", "get_variable_defs",
   "get_local_components", "get_fonts", "get_annotations", "get_reactions", "check_layout", "suggest_fonts",
   "get_library_variables", "get_component", "get_motion_context", "check_motion", "get_slide_grid", "get_brief",
-  "get_changes",
+  "get_changes", "search_icons",
 ] as const;
 
 /** Create ops implemented so far (spec §12 phase 2). */
@@ -50,7 +51,7 @@ const IMPLEMENTED_CREATE = [
   "create_from_spec", "create_frame", "create_text", "create_rectangle", "create_ellipse",
   "create_line", "create_polygon", "create_star", "create_vector",
   "create_section", "create_page", "create_instance", "convert_to_component", "combine_as_variants", "create_variable_collection",
-  "create_variable", "create_paint_style", "create_text_style", "create_effect_style", "import_svg", "import_image",
+  "create_variable", "create_paint_style", "create_text_style", "create_effect_style", "import_svg", "insert_icon", "import_image",
   "create_variables", "create_grid_style", "import_library_assets", "create_slot",
   "create_stickies", "create_shapes_with_text", "create_connectors", "create_table", "create_code_block", "create_link_preview",
   "create_slides", "create_storyboard", "create_animatic",
@@ -169,6 +170,7 @@ export function registerTools(
   registerStyle(server, bridge, wanted);
   registerNavigate(server, bridge, wanted);
   registerTypography(server, bridge, roots, wanted);
+  registerIcons(server, bridge, wanted);
   registerExport(server, bridge, roots, wanted, roles);
   registerTokens(server, bridge, wanted);
   registerComponents(server, bridge, wanted);

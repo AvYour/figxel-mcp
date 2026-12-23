@@ -21,7 +21,7 @@
 | A single container | figma_create_frame (+ figma_set_auto_layout to change it later) |
 | Text | figma_create_text, figma_set_text, figma_find_replace_text |
 | Typography | figma_get_fonts (what loads: scope "available" filtered by `families` or `query`, never the whole list), figma_suggest_fonts (optional: style names; its ranking is the default to beat), figma_set_text_properties, figma_set_text_range |
-| Icons and images | figma_import_svg, figma_import_image |
+| Icons and images | figma_search_icons, then figma_insert_icon (Heroicons by name, one component each); figma_import_svg for the codebase's own icons; figma_import_image |
 | A layer of this file as a picture (a styleframe into a storyboard panel) | figma_import_image { renderNodeId, nodeId } |
 | Shapes | figma_create_rectangle, figma_create_ellipse, figma_create_polygon, figma_create_star, figma_create_line, figma_create_vector (any SVG path) |
 | Shape operations | figma_boolean_nodes (union / subtract / intersect / exclude), figma_flatten_nodes, figma_set_mask |

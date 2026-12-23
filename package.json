@@ -52,6 +52,7 @@
     "@types/node": "24.19.1",
     "@types/ws": "8.18.2",
     "esbuild": "0.28.2",
+    "heroicons": "2.2.0",
     "pdf-lib": "1.17.1",
     "typescript": "7.0.2",
     "vitest": "5.0.3",

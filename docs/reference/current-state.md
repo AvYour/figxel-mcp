@@ -162,6 +162,7 @@ Read from the development machine (Windows 11) on 2026-10-06. Package versions a
 | zod | 4.6.5 | — |
 | typescript | 7.0.2 | Typecheck only (`tsc --noEmit`); bundling is done by esbuild |
 | `pdf-lib` | 1.17.1 | Used by `figma_export_frames_to_pdf` (tools.md § export) |
+| `heroicons` | 2.2.0 | The icons of `figma_search_icons` and `figma_insert_icon`, baked into `dist/server.js` as data by `tools/heroicons.mjs` `[C-399]` |
 
 ---
 

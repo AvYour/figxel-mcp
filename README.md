@@ -46,7 +46,7 @@ Ask in plain words; the agent picks the tools.
 - **FigJam and Figma Slides**: reads work today; board and deck writes stay refused until a live run verifies them.
 - **Follow a process**: fourteen skills, from design and motion to critique, reach every app through `figma_get_guide`, MCP prompts and `skill://` resources.
 
-That is 140 tools by default: see the [tool catalog](docs/reference/tools.md).
+That is 142 tools by default: see the [tool catalog](docs/reference/tools.md).
 
 ## Requirements
 

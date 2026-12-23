@@ -16,6 +16,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } fro
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pluginSourceFiles } from "./plugin-sources.mjs";
+import { readHeroicons } from "./heroicons.mjs";
 import { readSkillsTree } from "./skills-tree.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -62,6 +63,10 @@ const BUILD_ID = pluginHash.digest("hex").slice(0, 12);
 const SKILLS = readSkillsTree(join(root, "src/skills"));
 const SKILLS_BUILD_ID = SKILLS.treeHash.slice(0, 12);
 
+// The icons figma_insert_icon places (tools/heroicons.mjs), baked in the same way.
+const HEROICONS_DIR = join(root, "node_modules/heroicons");
+const HEROICONS = readHeroicons(HEROICONS_DIR);
+
 const server = build({
   entryPoints: [join(root, "src/server/mcp.ts")],
   outfile: join(dist, "server.js"),
@@ -71,7 +76,7 @@ const server = build({
   target: "node22",
   // ws requires these optional native helpers inside try/catch; leave them out.
   external: ["bufferutil", "utf-8-validate"],
-  define: { __FIGMA_MCP_ENTRY__: "true", __PLUGIN_BUILD_ID__: JSON.stringify(BUILD_ID), __SKILLS_TREE__: JSON.stringify(SKILLS), ...VERSION_DEFINE },
+  define: { __FIGMA_MCP_ENTRY__: "true", __PLUGIN_BUILD_ID__: JSON.stringify(BUILD_ID), __SKILLS_TREE__: JSON.stringify(SKILLS), __HEROICONS__: JSON.stringify(HEROICONS), ...VERSION_DEFINE },
   // The shebang first: npm links dist/server.js as the package's bin, and on
   // macOS and Linux that line is how the file finds node. Then: CommonJS
   // dependencies (ws) call require(); give the ESM bundle a real one.
@@ -128,7 +133,8 @@ copyFileSync(join(root, "src/plugin/manifest.json"), join(pluginDist, "manifest.
 // metafile shows was inlined is listed, with the licence file from its folder.
 // The plugin bundles inline none today; if one ever does, notices are written
 // into dist/plugin too, because that folder is shipped on its own (a release zip).
-const serverPackages = inlinedPackages([serverResult.metafile]);
+// The icons are data, not an import, so the metafile does not show them.
+const serverPackages = inlinedPackages([serverResult.metafile], [HEROICONS_DIR]);
 const pluginPackages = inlinedPackages([sandboxResult.metafile, uiResult.metafile]);
 writeFileSync(join(dist, "THIRD_PARTY_NOTICES.md"), notices("dist/server.js", serverPackages));
 if (pluginPackages.length > 0) {
@@ -145,9 +151,9 @@ process.stderr.write(
     `dist/plugin/{code.js,ui.html,manifest.json} in ${ms} ms\n`,
 );
 
-/** Each node_modules package with files among the metafiles' inputs: name, version, licence and licence text. */
-function inlinedPackages(metafiles) {
-  const dirs = new Set();
+/** Each node_modules package with files among the metafiles' inputs, and `more`: name, version, licence and licence text. */
+function inlinedPackages(metafiles, more = []) {
+  const dirs = new Set(more);
   for (const meta of metafiles) {
     for (const input of Object.keys(meta.inputs)) {
       const path = input.replaceAll("\\", "/");

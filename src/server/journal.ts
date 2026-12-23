@@ -309,6 +309,8 @@ const CREATED: Readonly<Record<string, (d: Record<string, unknown>) => unknown[]
   create_page: theId,
   create_instance: theId,
   import_svg: theId,
+  // The instance; the component, frame or page a first use made are in its `created`.
+  insert_icon: theId,
   import_image: (d) => (d.applied === "fill" ? [] : [d.id]),
   create_slot: (d) => [d.slotId],
   create_stickies: () => [],

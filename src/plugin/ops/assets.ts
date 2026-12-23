@@ -64,10 +64,10 @@ export function recolour(node: Any, paint: unknown): number {
   return n;
 }
 
-/** recolour, reporting which layers took the paint — the ids a later binding or edit needs. */
-export function recolourIds(node: Any, paint: unknown): string[] {
+/** recolour, reporting the painted layers — the ids a later binding or edit needs; without a paint they keep theirs. */
+export function recolourIds(node: Any, paint?: unknown): string[] {
   const hit = paintedLayers(node);
-  for (const { layer, keys } of hit) for (const key of keys) layer[key] = [paint];
+  if (paint) for (const { layer, keys } of hit) for (const key of keys) layer[key] = [paint];
   return hit.map(({ layer }) => String(layer.id));
 }
 
@@ -75,7 +75,7 @@ export function recolourIds(node: Any, paint: unknown): string[] {
  * A solid paint bound to a COLOR variable, so the icon follows the token —
  * a theme switch or a new brand colour recolours it with no further call.
  */
-async function variablePaint(figma: FigmaWrite & Record<string, unknown>, ref: string): Promise<unknown> {
+export async function variablePaint(figma: FigmaWrite & Record<string, unknown>, ref: string): Promise<unknown> {
   const v = await findVariable(ref.startsWith("VariableID:") ? { id: ref } : { name: ref }, "colorVariable");
   if (v.resolvedType !== "COLOR") throw new BridgeError(ErrorCode.INVALID_PARAM, `\`colorVariable\` needs a COLOR variable; "${v.name}" is ${v.resolvedType}.`);
   const vars = figma.variables as { setBoundVariableForPaint?(p: unknown, f: string, v: unknown): unknown } | undefined;
