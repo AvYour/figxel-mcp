@@ -385,6 +385,60 @@ describe("the stress test op", () => {
     expect(w.page.children.length).toBe(before);
   });
 
+  describe("widths", () => {
+    /** resize as Figma has it for these: a vertical auto-layout's filling children take its width, and a filling text wraps. */
+    function screenPage(props: Partial<FNode> = {}) {
+      const w = new World();
+      const screen = frame(w, w.page, "Screen", [0, 0, 1440, 300], { layoutMode: "VERTICAL", clipsContent: true, ...props });
+      frame(w, screen, "Hero", [0, 0, 1440, 200]);
+      const row = frame(w, screen, "Row", [0, 0, 600, 100]);
+      (globalThis as { figma?: unknown }).figma = w.figma;
+      (FNode.prototype as unknown as { resize(w: number, h: number): void }).resize = function (this: FNode, width: number, height: number) {
+        this.w = width;
+        this.h = height;
+        const hero = this.children.find((c) => c.name === "Hero");
+        if (hero && this.layoutMode === "VERTICAL") Object.assign(hero, { w: width, h: width < 1000 ? 400 : 200 });
+      };
+      return { w, screen, row };
+    }
+
+    it("one copy per width, alone unless cases are named; what does not adapt is a finding by the original's path", async () => {
+      const { w, screen } = screenPage();
+      const r = await run({ nodeId: screen.id, widths: [390, 768, 390, 1440] });
+      expect(r.cases.map((c) => c.case)).toEqual(["width 390", "width 768"]); // 1440 is its own width
+      expect(where(r, "width 390")).toContain("clipped @ Screen / Row");
+      expect(where(r, "width 768")).toEqual([]);
+      expect(caseOf(r, "width 390").broke[0]!.detail).toContain('"Screen"');
+      expect(w.page.children).toEqual([screen]);
+      expect([screen.w, screen.h]).toEqual([1440, 300]);
+      expect((await run({ nodeId: screen.id, widths: [768], cases: ["empty"] })).cases.map((c) => c.case)).toEqual(["empty", "width 768"]);
+    });
+
+    it("a screen grows with its content; a component keeps its height, and what no longer fits is a finding", async () => {
+      const { screen } = screenPage();
+      expect(caseOf(await run({ nodeId: screen.id, widths: [768] }), "width 768")).toMatchObject({ size: { width: 768, height: 500 }, broke: [], ok: true });
+      Object.assign(screen, { type: "COMPONENT" });
+      const r = await run({ nodeId: screen.id, widths: [768] });
+      expect(caseOf(r, "width 768")).toMatchObject({ size: { width: 768, height: 300 }, ok: false });
+      expect(where(r, "width 768")).toContain("clipped @ Screen / Row");
+    });
+
+    it("a frame where nothing follows the width says so", async () => {
+      const { screen } = screenPage({ layoutMode: "NONE" });
+      const c = caseOf(await run({ nodeId: screen.id, widths: [2000] }), "width 2000");
+      expect(c).toMatchObject({ changed: 0, note: expect.stringContaining("figma_set_auto_layout") });
+    });
+
+    it("refuses widths that are none, too many or the frame's own, and a slide", async () => {
+      const { screen } = screenPage();
+      for (const widths of [[], [0], [390.5], ["390"], [1440], [200, 300, 400, 500, 600, 700, 800]]) {
+        await expect(run({ nodeId: screen.id, widths }), JSON.stringify(widths)).rejects.toMatchObject({ code: "INVALID_PARAM", partial: { created: [] } });
+      }
+      Object.assign(screen, { type: "SLIDE" });
+      await expect(run({ nodeId: screen.id, widths: [390] })).rejects.toMatchObject({ code: "INVALID_PARAM" });
+    });
+  });
+
   it("pathOf names the frame as the original is named", () => {
     const { card, label } = cardPage();
     expect(pathOf(label as never, card as never, "Card")).toBe("Card / Button / Label");

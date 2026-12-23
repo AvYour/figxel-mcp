@@ -73,6 +73,7 @@ A screen that holds up with tidy placeholder copy can break the day real content
 | `numbers` | each run of digits becomes a large value of its form: 9 → 12,345, $9.99 → $12,345.99 | big counts and prices |
 | `many` | each auto-layout list of three or more instances of one component gets three times the items | a full account |
 | `empty` | those lists drop to none | a new account |
+| `widths: [390]` | resized, not rewritten | another screen |
 
 Fix the layout, not the words; real copy and its translations will be that long:
 - A text that overflows, clips or collapses (`expand`, `long`): it fills its column and hugs its height (figma_resize_nodes { nodeIds, sizing: { horizontal: "fill", vertical: "hug" } }); its frame hugs instead of a fixed height; a button hugs its label up to a `maxWidth`, then the label wraps.

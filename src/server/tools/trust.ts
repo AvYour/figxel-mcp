@@ -72,14 +72,15 @@ const ROLLBACK_DESCRIPTION =
   "`confirm: true`.";
 
 const STRESS_DESCRIPTION =
-  "Does the design survive real content? Copies the frame once per case beside it, applies the case to the copy, " +
-  "runs figma_check_layout (craft plus `audits`) on the original and on each copy, and reports what each case broke " +
+  "Does the design survive real content, and other widths? Copies the frame once per case beside it, applies the case, " +
+  "runs figma_check_layout (craft plus `audits`) on the original and each copy, and reports what each case broke " +
   "that the original does not have, by the original's layer path. Cases: expand (every text grown as translation " +
   "grows it, 300 % up to 10 characters down to 130 % past 70), long (names and titles at their longest), numbers " +
-  "(every number large: 9 → 12,345), many (lists of three or more instances tripled), empty (those lists emptied); " +
-  "default all. The copies are removed unless `keep: true` (then they stay, selected). One undo step. Result " +
+  "(9 → 12,345), many (lists of three or more instances tripled), empty (those lists emptied); default all. " +
+  "`widths` [390, 768] resizes a copy to each instead: does it adapt? " +
+  "The copies are removed unless `keep: true` (then they stay, selected). One undo step. Result " +
   "{ baseline: { ok, counts }, cases: [{ case, broke: [{ kind, severity, path, detail }], ok }], kept? }. Run it on " +
-  "every screen before sign-off and fix what it breaks.";
+  "every screen before sign-off.";
 
 const ROLLBACK_WARNING =
   "figma_rollback takes back every call you made since the savepoint, with Figma's undo, and is refused when anyone " +
@@ -345,7 +346,13 @@ export function registerTrust(server: McpServer, bridge: Bridge, wanted: (op: st
         description: fitDescription(STRESS_DESCRIPTION),
         inputSchema: {
           nodeId: z.string().describe("The frame to test: a screen, a card, a section."),
-          cases: z.array(z.enum(STRESS_CASES)).min(1).max(STRESS_CASES.length).optional().describe("Which cases to run. Default all five."),
+          cases: z.array(z.enum(STRESS_CASES)).min(1).max(STRESS_CASES.length).optional().describe("Which cases to run. Default all five; none when `widths` is given."),
+          widths: z
+            .array(z.number().int().min(120).max(8192))
+            .min(1)
+            .max(6)
+            .optional()
+            .describe("Widths in px to try the frame at, e.g. [390, 768]. A screen may grow taller; a component keeps its height."),
           keep: z.boolean().optional().describe("Leave the copies beside the frame, selected, for the person to see. Default false."),
           audits: z
             .array(z.enum(STRESS_AUDITS))

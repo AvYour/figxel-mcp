@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **`figma_stress_test` tries other widths.** `widths: [390, 768]` resizes a copy of the frame to each and reports what breaks there and not in the original, by layer path. A screen grows taller as its text wraps; a frame in which nothing follows the width says so.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed

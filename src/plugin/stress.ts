@@ -11,6 +11,11 @@
 // original's layer (`Card / Title`). The copies are deleted unless `keep`; the
 // original is never touched; the dispatcher commits one undo step.
 //
+// `widths` asks the other question a finished screen meets, whether it adapts:
+// one copy per width, resized instead of rewritten. A screen on the canvas may
+// grow taller as its text wraps, as a page does; anything smaller keeps its
+// height, and what no longer fits it is a finding.
+//
 // Every number and table here is exported, so a calibration run can change it
 // in one place: the expansion bands are the top of IBM's [C-396].
 //
@@ -28,7 +33,7 @@ import type { OpContext, PluginOp } from "./ops/index.js";
 import { emptySpot } from "./ops/storyboard.js";
 import { ensureLoaded } from "./pages.js";
 import type { NodeLike } from "./read.js";
-import type { NodeLikeW } from "./write.js";
+import { resizeNode, type NodeLikeW } from "./write.js";
 
 // ── the cases and their tables ──────────────────────────────────────────────
 
@@ -78,6 +83,9 @@ export const NUMBERS = {
 export const LIST_MIN = 3;
 /** `many`: a list grows to this many times its items. */
 export const MANY_FACTOR = 3;
+
+/** `widths`: how many, and how narrow or wide a copy may get. */
+export const WIDTHS = { max: 6, from: 120, to: 8192 };
 
 /** checkLayout's node budget per frame. */
 export const MAX_NODES = 5_000;
@@ -351,11 +359,55 @@ async function emptyLists(root: NodeLikeW): Promise<number> {
   return lists.length;
 }
 
+const boxOf = (n: NodeLikeW) => field<{ x: number; y: number; width: number; height: number } | null>(n, "absoluteBoundingBox") ?? null;
+
+/** The layers under `root` whose place or size in it differs from the original's: what follows the width. */
+function adapted(root: NodeLikeW, pairs: ReadonlyMap<NodeLikeW, NodeLikeW>, copy: NodeLikeW): number {
+  const place = (n: NodeLikeW, base: NodeLikeW) => {
+    const b = boxOf(n);
+    const o = boxOf(base);
+    return b && o ? [b.x - o.x, b.y - o.y, b.width, b.height] : null;
+  };
+  let count = 0;
+  for (const [o, c] of pairs) {
+    if (o === root) continue;
+    const before = place(o, root);
+    const after = place(c, copy);
+    if (before && after && before.some((v, i) => Math.abs(v - after[i]!) > 0.5)) count++;
+  }
+  return count;
+}
+
+/** Give the copy its width. A screen grows with its content; hugging stays hugging. */
+function setWidth(original: NodeLikeW, copy: NodeLikeW, width: number): void {
+  const c = copy as unknown as Record<string, unknown> & { height: number };
+  const hugs = field(original, "layoutSizingVertical") === "HUG";
+  resizeNode(copy, width, c.height);
+  if (hugs) {
+    c.layoutSizingVertical = "HUG"; // resize() fixes both axes
+    return;
+  }
+  const on = field<NodeLikeW | null>(original, "parent")?.type;
+  if (copy.type !== "FRAME" || (on !== "PAGE" && on !== "SECTION") || !AUTO_LAYOUTS.has(String(c.layoutMode ?? ""))) return;
+  const box = boxOf(copy);
+  if (!box) return;
+  const bottoms = kids(copy)
+    .filter((k) => field(k, "visible") !== false && field(k, "layoutPositioning") !== "ABSOLUTE")
+    .map((k) => boxOf(k))
+    .map((b) => (b ? b.y + b.height - box.y : 0));
+  const needed = Math.max(0, ...bottoms) + (typeof c.paddingBottom === "number" ? c.paddingBottom : 0);
+  if (needed > c.height + 0.5) resizeNode(copy, field<number>(copy, "width") ?? width, needed);
+}
+
 // ── the op ──────────────────────────────────────────────────────────────────
+
+/** One copy: a content case, or a width. */
+type Run = { label: string; which: StressCase; width?: undefined } | { label: string; which?: undefined; width: number };
 
 interface Params {
   nodeId: string;
   cases: StressCase[];
+  widths: number[];
   keep: boolean;
   audits: Set<AuditKind>;
   droppedNames: boolean;
@@ -364,7 +416,16 @@ interface Params {
 function parse(params: Record<string, unknown>): Params {
   const nodeId = params.nodeId;
   if (typeof nodeId !== "string" || !nodeId.trim()) throw new BridgeError(ErrorCode.INVALID_PARAM, "`nodeId` is required: the frame to stress.");
-  let cases: StressCase[] = [...CASES];
+  let widths: number[] = [];
+  if (params.widths !== undefined) {
+    const raw = params.widths;
+    if (!Array.isArray(raw) || !raw.length || raw.length > WIDTHS.max || raw.some((w) => typeof w !== "number" || !Number.isInteger(w) || w < WIDTHS.from || w > WIDTHS.to)) {
+      throw new BridgeError(ErrorCode.INVALID_PARAM, `\`widths\` lists 1–${WIDTHS.max} whole numbers of px, ${WIDTHS.from} to ${WIDTHS.to}.`);
+    }
+    widths = [...new Set(raw as number[])];
+  }
+  // Asking for widths asks for them alone; name cases to run both.
+  let cases: StressCase[] = widths.length ? [] : [...CASES];
   if (params.cases !== undefined) {
     const raw = params.cases;
     if (!Array.isArray(raw) || !raw.length || raw.some((c) => !(CASES as readonly unknown[]).includes(c))) {
@@ -385,7 +446,7 @@ function parse(params: Record<string, unknown>): Params {
       else audits.add(k);
     }
   }
-  return { nodeId, cases, keep: params.keep === true, audits, droppedNames };
+  return { nodeId, cases, widths, keep: params.keep === true, audits, droppedNames };
 }
 
 const ORDER: Record<string, number> = { error: 0, warning: 1, info: 2 };
@@ -410,14 +471,21 @@ async function stressTest(ctx: OpContext) {
     if (node.type === "PAGE" || node.type === "DOCUMENT" || node.type === "SLIDE_GRID" || node.type === "SLIDE_ROW" || typeof node.clone !== "function") {
       throw new BridgeError(ErrorCode.INVALID_PARAM, `A ${node.type} cannot be stress-tested: give a frame, a component, an instance or a section.`);
     }
+    if (p.widths.length && node.type === "SLIDE") throw new BridgeError(ErrorCode.INVALID_PARAM, "A slide has one size, so `widths` does not apply to it.");
+    const own = field<number>(node, "width");
+    const runs: Run[] = [
+      ...p.cases.map((which) => ({ label: which, which })),
+      ...p.widths.filter((w) => typeof own !== "number" || Math.abs(own - w) > 0.5).map((width) => ({ label: `width ${width}`, width })),
+    ];
+    if (!runs.length) throw new BridgeError(ErrorCode.INVALID_PARAM, `"${node.name}" is ${own} px wide already; give other \`widths\`.`);
     const page = pageOf(node);
     if (!page) throw new BridgeError(ErrorCode.INVALID_PARAM, `\`${p.nodeId}\` is not on a page.`);
     await ensureLoaded(page as never);
     const fonts = p.cases.some((c) => TEXT_CASES.has(c)) ? await loadFonts(figma, node, node.name) : { usable: new Set<NodeLikeW>(), skipped: [] };
     const base = await checkLayout(node as NodeLike, MAX_NODES, ctx, { audit: p.audits });
-    return { p, node, page, fonts, base };
+    return { p, runs, node, page, fonts, base };
   });
-  const { p, node, page, fonts, base } = prep;
+  const { p, runs, node, page, fonts, base } = prep;
   const rootName = node.name;
   const original = walk(node);
   const baseById = new Map(original.map((n) => [n.id, n]));
@@ -425,28 +493,31 @@ async function stressTest(ctx: OpContext) {
   const counts = { error: 0, warning: 0, info: 0 };
   for (const i of base.issues) counts[i.severity]++;
 
-  const cases: Array<{ case: StressCase; broke: Broke[]; ok: boolean; changed: number; more?: number; note?: string }> = [];
+  const cases: Array<{ case: string; broke: Broke[]; ok: boolean; changed: number; size?: { width: number; height: number }; more?: number; note?: string }> = [];
   const kept: string[] = [];
   const made: StressNode[] = [];
   const touch = (ids: string[]) => ctx.touched?.(ids);
   try {
-    for (let ci = 0; ci < p.cases.length; ci++) {
-      const which = p.cases[ci]!;
-      if (ctx.isCancelled()) throw new BridgeError(ErrorCode.CANCELLED, `Cancelled before the ${which} case.`);
-      ctx.progress(ci, p.cases.length, which);
+    for (let ci = 0; ci < runs.length; ci++) {
+      const { label, which, width } = runs[ci]!;
+      if (ctx.isCancelled()) throw new BridgeError(ErrorCode.CANCELLED, `Cancelled before the ${label} case.`);
+      ctx.progress(ci, runs.length, label);
       const spot = emptySpot(page);
       const copy = node.clone!();
       made.push(copy);
       touch([copy.id]);
       if (field<NodeLikeW | null>(copy, "parent")?.id !== page.id) page.appendChild!(copy);
-      copy.name = `${rootName} · stress: ${which}`;
+      copy.name = `${rootName} · stress: ${label}`;
       copy.x = spot.x;
       copy.y = spot.y;
       const pairs = pairUp(node, copy);
       touch(walk(copy).map((n) => n.id));
 
       let changed = 0;
-      if (TEXT_CASES.has(which)) {
+      if (width !== undefined) {
+        setWidth(node, copy, width);
+        changed = adapted(node, pairs, copy);
+      } else if (TEXT_CASES.has(which)) {
         const transform = TEXT_TRANSFORMS[which as "expand" | "long" | "numbers"];
         for (const t of fonts.usable) {
           const c = pairs.get(t) as StressNode | undefined;
@@ -480,12 +551,13 @@ async function stressTest(ctx: OpContext) {
       }
       broke.sort((a, b) => (ORDER[a.severity] ?? 3) - (ORDER[b.severity] ?? 3));
       cases.push({
-        case: which,
+        case: label,
         broke: broke.slice(0, MAX_BROKE),
         ok: !broke.some((b) => b.severity === "error" || b.severity === "warning"),
         changed,
+        ...(width !== undefined ? { size: { width: Math.round(field<number>(copy, "width") ?? width), height: Math.round(field<number>(copy, "height") ?? 0) } } : {}),
         ...(broke.length > MAX_BROKE ? { more: broke.length - MAX_BROKE } : {}),
-        ...(changed === 0 ? { note: noteFor(which) } : {}),
+        ...(changed === 0 ? { note: width !== undefined ? FIXED_NOTE : noteFor(which) } : {}),
       });
       if (p.keep) kept.push(copy.id);
       else copy.remove!();
@@ -501,7 +573,7 @@ async function stressTest(ctx: OpContext) {
       partial: { created: p.keep ? made.map((c) => c.id) : [], cases },
     });
   }
-  ctx.progress(p.cases.length, p.cases.length, "done");
+  ctx.progress(runs.length, runs.length, "done");
   if (p.keep && page.id === figma.currentPage.id) {
     try {
       figma.currentPage.selection = made;
@@ -517,6 +589,10 @@ async function stressTest(ctx: OpContext) {
     ...(p.droppedNames ? { note: "`names` was not run: it measures the whole page, where every copy repeats every name." } : {}),
   };
 }
+
+const FIXED_NOTE =
+  "Nothing in it follows its width: every layer kept its place and size. Give the frame auto-layout with children that fill it " +
+  "(figma_set_auto_layout, figma_resize_nodes sizing), or constraints (figma_set_constraints).";
 
 function noteFor(which: StressCase): string {
   return which === "many" || which === "empty"
