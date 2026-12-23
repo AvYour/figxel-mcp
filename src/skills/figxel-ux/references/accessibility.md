@@ -70,6 +70,6 @@ Score as the critique skill does: a blocker caps the lens at 5, a major at 7. It
 
 ## In the report
 
-An accessibility summary, after the sign-off: the platform and the level (AA or AAA), the a11y and states audits' results, the keyboard order of each screen, each info kept with its reason, and what the developer must build that a frame cannot show (focus movement, text scaling, pause controls).
+An accessibility summary, after the sign-off: the platform and the level (AA or AAA), the a11y and states audits' results, the keyboard order of each screen, each info kept with its reason, and what the developer must build that a frame cannot show: focus movement, text scaling, pause controls, the level of each heading, a name for every control and picture that has no visible words ("Close", "Bench 4, free"; a decorative picture is marked as such), and the messages that appear by themselves and have to be announced (a toast, a new total).
 
 Evidence (claim ids, for maintainers): [C-075] [C-221] [C-344] [C-345] [C-346] [C-347] [C-348] [C-349] [C-350] [C-351] [C-352] [C-353] [C-354] [C-355] [C-356] [C-357] [C-358] [C-359] [C-362] [C-363] [C-366] [C-387] [C-391]

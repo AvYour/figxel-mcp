@@ -11,6 +11,7 @@ In a product the words are controls: a button's label is the decision the person
 - **Errors sit next to the field they are about,** in plain words: what went wrong and how to fix it. "Enter a date after today" rather than "Invalid date"; "This slot was just taken. Pick another time." rather than "Error 409". Never blame the person, never "Oops" or "Uh-oh", never a code alone. The person's input stays in the field.
 - **Empty states say what will appear and how to start:** "No bookings yet. Book a bench slot and it shows here." with the action as a button.
 - **Confirmations say what happened and what comes next:** "Booked: Saturday 10:00, bench 4. The details are in your email."
+- **Before something that cannot be undone, name the thing and what is lost:** "Delete Saturday 10:00? The bench goes to the next rider." The buttons are the action and the way out, "Delete booking" and "Keep booking", never "Yes" and "No" or a "Cancel" that could mean either.
 - **Cut every word that is not needed.** Each label, line and message is read at the moment of a decision; a sentence the person can skip should not be there.
 - **Numbers, dates, times and prices in the reader's format,** with units: "£8 for 45 minutes", not "8.00 GBP / 0.75 h".
 - **Specific beats promotional:** a fact the reader can use ("six repair stands, tools included") reads as more useful than a claim ("an amazing repair experience").
@@ -24,6 +25,7 @@ In a product the words are controls: a button's label is the decision the person
 | ERR_CARD_DECLINED | Your card was declined. Try another card or pay at the desk. | words, a way forward |
 | Nothing here | No saved bikes yet. Add a bike to book faster next time. | what appears, how to start |
 | Learn more | See opening hours | names the destination |
+| Are you sure? Yes / No | Delete this bike? Its service history goes with it. Delete bike / Keep bike | names the thing, the loss and both ways out |
 
 ## The copy audit
 

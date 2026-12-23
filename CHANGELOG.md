@@ -2,6 +2,12 @@
 
 Notable changes to `figxel-mcp`, newest first. A version marked **Unreleased** has not been published yet; its heading gets the release date when it is tagged ([CONTRIBUTING.md § Releasing](CONTRIBUTING.md#releasing)).
 
+## Unreleased
+
+### Added
+
+- **The ux skill, two gaps closed:** how to word a confirmation before something that cannot be undone, and what the accessibility report tells the developer about controls without visible words, heading levels and messages that appear by themselves.
+
 ## 0.4.1 — 2026-11-18
 
 ### Changed
